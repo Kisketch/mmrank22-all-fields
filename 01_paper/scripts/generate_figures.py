@@ -133,7 +133,7 @@ def make_bounds_timeline() -> None:
     ax.text(19.0, -0.34, "Bläser 2003\n19", ha="center", va="top", fontsize=6.0, color=NAVY, linespacing=1.10)
     ax.text(20.85, -0.34, "Ivanov 2026\n21 (Lean)", ha="center", va="top", fontsize=6.0, color=NAVY, linespacing=1.10)
     ax.text(23.12, -0.34, "Laderman 1976\n23 (all rings)", ha="center", va="top", fontsize=6.0, color=GREEN, linespacing=1.10)
-    ax.text(21.72, 0.22, "Ivanov Dec 2026 (Lean) & this work\n(human proof + Lean): [22, 23]",
+    ax.text(21.72, 0.22, "Ivanov Dec 2026 (Lean) & this work\n(written proof + Lean): [22, 23]",
             ha="right", va="bottom", fontsize=6.1, fontweight="bold", color=RED, linespacing=1.10)
 
     ax.set_yticks([r[1] for r in rows])

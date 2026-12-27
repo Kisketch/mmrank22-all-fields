@@ -140,18 +140,20 @@ John~E. Hopcroft and Jean Musinski, \emph{Duality applied to the complexity of
 
 \bibitem{Ivanov2026mmrank22}
 Andrey Ivanov, \emph{Lean~4 proof that the bilinear rank of $3 \times 3$ matrix
-  multiplication is at least $22$ over every field}, December 2026, Public
-  GitHub repository \url{https://github.com/AIV5/mmrank22} (published
-  2026-12-15, commit \texttt{155017bf97c13f192d23ec5da7fecf4e01deab46},
-  Apache-2.0); Lean~4 formalization via $16$-index two-check rectangle
-  reduction, no human-readable paper, not peer reviewed.
+  multiplication is at least $22$ over every field}, December 2026, Software
+  repository
+  \href{https://github.com/AIV5/mmrank22/tree/155017bf97c13f192d23ec5da7fecf4e01deab46}{\nolinkurl{github.com/AIV5/mmrank22}}
+  (published 2026-12-15, commit
+  \nolinkurl{155017bf97c13f192d23ec5da7fecf4e01deab46}, Apache-2.0); Lean~4
+  formalization via $16$-index two-check rectangle reduction, no written paper,
+  not peer reviewed.
 
 \bibitem{Ivanov2026mmfield}
 \bysame, \emph{Lean~4 proofs that exact matrix multiplication rank
-  distinguishes finite fields}, December 2026, Public GitHub repository
-  \url{https://github.com/AIV5/mmfield} (published 2026-12-16, commit
-  \texttt{ce538c8697704cb86054a7066ba667f47427b9b9}); public repository, not
-  peer reviewed.
+  distinguishes finite fields}, December 2026, Software repository
+  \href{https://github.com/AIV5/mmfield/tree/ce538c8697704cb86054a7066ba667f47427b9b9}{\nolinkurl{github.com/AIV5/mmfield}}
+  (published 2026-12-16, commit
+  \nolinkurl{ce538c8697704cb86054a7066ba667f47427b9b9}), not peer reviewed.
 
 \bibitem{Ivanov2026}
 \bysame, \emph{A lower bound of $21$ for $3 \times 3$ matrix multiplication

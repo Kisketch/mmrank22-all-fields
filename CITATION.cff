@@ -5,11 +5,15 @@ message: >-
   manuscript prose and figures are governed separately by LICENSE-MANUSCRIPT.txt.
 title: "A Lower Bound of 22 for 3x3 Matrix Multiplication over Every Field"
 version: "1.1.0-submission"
+date-released: "2026-12-27"
 authors:
   - family-names: Guan
     given-names: Xiangtian
     affiliation: Beijing Institute of Technology
+    email: "1120262005@bit.edu.cn"
+    orcid: "https://orcid.org/0009-0003-5750-4998"
 license: Apache-2.0
+repository-code: "https://github.com/Kisketch/mmrank22-all-fields"
 keywords:
   - matrix multiplication
   - bilinear tensor rank
@@ -37,9 +41,8 @@ references:
     repository-code: "https://github.com/AIV5/mmrank22"
     commit: 155017bf97c13f192d23ec5da7fecf4e01deab46
     license: Apache-2.0
-    notes: "Independent unreviewed Lean 4 formalization released December 15, 2026 (no human-readable paper)."
+    notes: "Contemporaneous unreviewed Lean 4 formalization released December 15, 2026 (no written paper)."
 type: software
-repository-code: "https://github.com/Kisketch/mmrank22-all-fields"
 preferred-citation:
   type: unpublished
   title: "A Lower Bound of 22 for 3x3 Matrix Multiplication over Every Field"
@@ -47,4 +50,6 @@ preferred-citation:
     - family-names: Guan
       given-names: Xiangtian
       affiliation: Beijing Institute of Technology
+      email: "1120262005@bit.edu.cn"
+      orcid: "https://orcid.org/0009-0003-5750-4998"
   year: 2026

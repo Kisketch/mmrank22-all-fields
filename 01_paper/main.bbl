@@ -1,0 +1,337 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Alekseyev1985}
+Valery~B. Alekseyev, \emph{On the complexity of some algorithms of matrix
+  multiplication}, Journal of Algorithms \textbf{6} (1985), no.~1, 71--85, DOI:
+  \href{https://doi.org/10.1016/0196-6774(85)90019-7}{\nolinkurl{10.1016/0196-6774(85)90019-7}}.
+
+\bibitem{Ballard2019}
+Grey Ballard, Christian Ikenmeyer, Joseph~M. Landsberg, and Nick Ryder,
+  \emph{The geometry of rank decompositions of matrix multiplication {II}: $3
+  \times 3$ matrices}, Journal of Pure and Applied Algebra \textbf{223} (2019),
+  no.~8, 3205--3224, DOI:
+  \href{https://doi.org/10.1016/j.jpaa.2018.10.014}{\nolinkurl{10.1016/j.jpaa.2018.10.014}}.
+
+\bibitem{Blaser1999a}
+Markus Bl{\"a}ser, \emph{A $\frac{5}{2}n^2$-lower bound for the rank of $n
+  \times n$-matrix multiplication over arbitrary fields}, Proceedings of the
+  40th Annual IEEE Symposium on Foundations of Computer Science (FOCS 1999),
+  1999, DOI:
+  \href{https://doi.org/10.1109/SFFCS.1999.814576}{\nolinkurl{10.1109/SFFCS.1999.814576}},
+  pp.~45--50.
+
+\bibitem{Blaser1999b}
+\bysame, \emph{Lower bounds for the multiplicative complexity of matrix
+  multiplication}, Computational Complexity \textbf{8} (1999), no.~3, 203--226,
+  DOI:
+  \href{https://doi.org/10.1007/s000370050028}{\nolinkurl{10.1007/s000370050028}}.
+
+\bibitem{Blaser2003}
+\bysame, \emph{On the complexity of the multiplication of matrices of small
+  formats}, Journal of Complexity \textbf{19} (2003), no.~1, 43--60, DOI:
+  \href{https://doi.org/10.1016/S0885-064X(02)00007-9}{\nolinkurl{10.1016/S0885-064X(02)00007-9}}.
+
+\bibitem{Brent1970}
+Richard~P. Brent, \emph{Algorithms for matrix multiplication}, Tech. Report
+  CS-TR-70-157, Computer Science Department, Stanford University, 1970, DOI:
+  \href{https://doi.org/10.21236/AD0705509}{\nolinkurl{10.21236/AD0705509}}.
+
+\bibitem{BrockettDobkin1978}
+Roger~W. Brockett and David Dobkin, \emph{On the optimal evaluation of a set of
+  bilinear forms}, Linear Algebra and its Applications \textbf{19} (1978),
+  no.~3, 207--235, DOI:
+  \href{https://doi.org/10.1016/0024-3795(78)90012-5}{\nolinkurl{10.1016/0024-3795(78)90012-5}}.
+
+\bibitem{BuczynskaBuczynski2021}
+Weronika Buczy{\'n}ska and Jaros{\l}aw Buczy{\'n}ski, \emph{Apolarity, border
+  rank, and multigraded {Hilbert} scheme}, Duke Mathematical Journal
+  \textbf{170} (2021), no.~16, 3659--3702, DOI:
+  \href{https://doi.org/10.1215/00127094-2021-0048}{\nolinkurl{10.1215/00127094-2021-0048}}.
+
+\bibitem{BurgisserClausenShokrollahi1997}
+Peter B{\"u}rgisser, Michael Clausen, and Mohammad~Amin Shokrollahi,
+  \emph{Algebraic complexity theory}, Grundlehren der mathematischen
+  Wissenschaften, vol. 315, Springer, 1997, DOI:
+  \href{https://doi.org/10.1007/978-3-662-03338-8}{\nolinkurl{10.1007/978-3-662-03338-8}}.
+
+\bibitem{Burichenko2026}
+V.~P. Burichenko, \emph{Bilinear complexity of multiplication of a $3 \times 2$
+  matrix by a $2 \times 3$ matrix}, Discrete Mathematics and Applications
+  \textbf{36} (2026), no.~3, 163--185, Russian original in Diskretnaya
+  Matematika 36(1) (2024), 15--45, DOI:
+  \href{https://doi.org/10.4213/dm1804}{\nolinkurl{10.4213/dm1804}};
+  establishes $R_K(\langle 3,2,3\rangle)=15$ over every field; DOI:
+  \href{https://doi.org/10.1515/dma-2026-0015}{\nolinkurl{10.1515/dma-2026-0015}}.
+
+\bibitem{ChristandlJensenZuiddam2018}
+Matthias Christandl, Asger~Kj{\ae}rulff Jensen, and Jeroen Zuiddam,
+  \emph{Tensor rank is not multiplicative under the tensor product}, Linear
+  Algebra and its Applications \textbf{543} (2018), 125--139, DOI:
+  \href{https://doi.org/10.1016/j.laa.2017.12.020}{\nolinkurl{10.1016/j.laa.2017.12.020}}.
+
+\bibitem{Conner2023}
+Austin Conner, Alicia Harper, and Joseph~M. Landsberg, \emph{New lower bounds
+  for matrix multiplication and the $3 \times 3$ determinant}, Forum of
+  Mathematics, Pi \textbf{11} (2023), e17, arXiv:1911.07981; border rank lower
+  bound $\underline{R}_{\mathbb{C}}(\langle 3,3,3\rangle) \ge 17$, not exact
+  bilinear rank.
+
+\bibitem{DAmbrosio2026}
+Ian D'Ambrosio, \emph{The exact $\mathbb{F}_2$-rank of $2 \times 3$ by $3
+  \times 4$ matrix multiplication}, 2026, Capacity-and-profile strategy over
+  $\mathbb{F}_2$; preprint, not peer reviewed; DOI:
+  \href{https://doi.org/10.5281/zenodo.21895175}{\nolinkurl{10.5281/zenodo.21895175}}.
+
+\bibitem{deGroote1978I}
+Hans~F. de~Groote, \emph{On varieties of optimal algorithms for the computation
+  of bilinear mappings. {I}. {The} isotropy group of a bilinear mapping},
+  Theoretical Computer Science \textbf{7} (1978), no.~1, 1--24, DOI:
+  \href{https://doi.org/10.1016/0304-3975(78)90038-5}{\nolinkurl{10.1016/0304-3975(78)90038-5}}.
+
+\bibitem{deGroote1978II}
+\bysame, \emph{On varieties of optimal algorithms for the computation of
+  bilinear mappings. {II}. {Optimal} algorithms for $2 \times 2$-matrix
+  multiplication}, Theoretical Computer Science \textbf{7} (1978), no.~2,
+  127--148, DOI:
+  \href{https://doi.org/10.1016/0304-3975(78)90045-2}{\nolinkurl{10.1016/0304-3975(78)90045-2}}.
+
+\bibitem{FanWang2026}
+Shuyang Fan and Ze~Wang, \emph{Exact rank of the one-layer boundary of matrix
+  multiplication}, 2026, arXiv:2612.09548, preprint, not peer reviewed.
+
+\bibitem{Fawzi2022}
+Alhussein Fawzi, Matej Balog, Aja Huang, Thomas Hubert, Bernardino
+  Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Francisco~J.
+  R.~Ruiz, Julian Schrittwieser, Grzegorz Swirszcz, David Silver, Demis
+  Hassabis, and Pushmeet Kohli, \emph{Discovering faster matrix multiplication
+  algorithms with reinforcement learning}, Nature \textbf{610} (2022),
+  no.~7930, 47--53, DOI:
+  \href{https://doi.org/10.1038/s41586-022-05172-4}{\nolinkurl{10.1038/s41586-022-05172-4}}.
+
+\bibitem{HeuleKauersSeidl2019}
+Marijn J.~H. Heule, Manuel Kauers, and Martina Seidl, \emph{Local search for
+  fast matrix multiplication}, Theory and Applications of Satisfiability
+  Testing -- {SAT} 2019, Lecture Notes in Computer Science, vol. 11628,
+  Springer, 2019, Extended journal version in \emph{J. Symbolic Comput.} 104
+  (2021), 899--916, DOI:
+  \href{https://doi.org/10.1016/j.jsc.2020.10.003}{\nolinkurl{10.1016/j.jsc.2020.10.003}};
+  DOI:
+  \href{https://doi.org/10.1007/978-3-030-24258-9_10}{\nolinkurl{10.1007/978-3-030-24258-9_10}},
+  pp.~155--163.
+
+\bibitem{HopcroftKerr1971}
+John~E. Hopcroft and L.~R. Kerr, \emph{On minimizing the number of
+  multiplications necessary for matrix multiplication}, SIAM Journal on Applied
+  Mathematics \textbf{20} (1971), no.~1, 30--36, DOI:
+  \href{https://doi.org/10.1137/0120004}{\nolinkurl{10.1137/0120004}}.
+
+\bibitem{HopcroftMusinski1973}
+John~E. Hopcroft and Jean Musinski, \emph{Duality applied to the complexity of
+  matrix multiplication and other bilinear forms}, SIAM Journal on Computing
+  \textbf{2} (1973), no.~3, 159--173, DOI:
+  \href{https://doi.org/10.1137/0202013}{\nolinkurl{10.1137/0202013}}.
+
+\bibitem{Ivanov2026mmrank22}
+Andrey Ivanov, \emph{Lean~4 proof that the bilinear rank of $3 \times 3$ matrix
+  multiplication is at least $22$ over every field}, December 2026, Public
+  GitHub repository \url{https://github.com/AIV5/mmrank22} (published
+  2026-12-15, commit \texttt{155017bf97c13f192d23ec5da7fecf4e01deab46},
+  Apache-2.0); Lean~4 formalization via $16$-index two-check rectangle
+  reduction, no human-readable paper, not peer reviewed.
+
+\bibitem{Ivanov2026mmfield}
+\bysame, \emph{Lean~4 proofs that exact matrix multiplication rank
+  distinguishes finite fields}, December 2026, Public GitHub repository
+  \url{https://github.com/AIV5/mmfield} (published 2026-12-16, commit
+  \texttt{ce538c8697704cb86054a7066ba667f47427b9b9}); public repository, not
+  peer reviewed.
+
+\bibitem{Ivanov2026}
+\bysame, \emph{A lower bound of $21$ for $3 \times 3$ matrix multiplication
+  over every field}, 2026, Version 0.1.1 archives the Lean~4 formalization
+  (\texttt{AIV5/mmrank21}, commit
+  \texttt{bcb9b1d3cfb03a7286d5494b4a1fdafe027d2777}), public repository, not
+  peer reviewed; DOI:
+  \href{https://doi.org/10.5281/zenodo.23324839}{\nolinkurl{10.5281/zenodo.23324839}}.
+
+\bibitem{JohnsonMcLoughlin1986}
+Rodney~W. Johnson and Aileen~M. McLoughlin, \emph{Noncommutative bilinear
+  algorithms for $3 \times 3$ matrix multiplication}, SIAM Journal on Computing
+  \textbf{15} (1986), 595--603, DOI:
+  \href{https://doi.org/10.1137/0215043}{\nolinkurl{10.1137/0215043}}.
+
+\bibitem{KauersMoosbauer2022}
+Manuel Kauers and Jakob Moosbauer, \emph{Flip graphs for matrix
+  multiplication}, Proceedings of the 2023 International Symposium on Symbolic
+  and Algebraic Computation ({ISSAC} 2023), ACM, 2023, arXiv:2212.01175;
+  flip-graph construction search; DOI:
+  \href{https://doi.org/10.1145/3597066.3597120}{\nolinkurl{10.1145/3597066.3597120}},
+  pp.~381--388.
+
+\bibitem{Laderman1976}
+Julian~D. Laderman, \emph{A noncommutative algorithm for multiplying $3 \times
+  3$ matrices using $23$ multiplications}, Bulletin of the American
+  Mathematical Society \textbf{82} (1976), no.~1, 126--128, DOI:
+  \href{https://doi.org/10.1090/S0002-9904-1976-13988-2}{\nolinkurl{10.1090/S0002-9904-1976-13988-2}}.
+
+\bibitem{Landsberg2014}
+Joseph~M. Landsberg, \emph{New lower bounds for the rank of matrix
+  multiplication}, SIAM Journal on Computing \textbf{43} (2014), no.~1,
+  144--149, DOI:
+  \href{https://doi.org/10.1137/120880276}{\nolinkurl{10.1137/120880276}}.
+
+\bibitem{Landsberg2017}
+\bysame, \emph{Geometry and complexity theory}, Cambridge Studies in Advanced
+  Mathematics, vol. 169, Cambridge University Press, 2017, DOI:
+  \href{https://doi.org/10.1017/9781108183192}{\nolinkurl{10.1017/9781108183192}}.
+
+\bibitem{LandsbergMichalek2017}
+Joseph~M. Landsberg and Mateusz Micha{\l}ek, \emph{On the geometry of border
+  rank decompositions for matrix multiplication and other tensors with
+  symmetry}, SIAM Journal on Applied Algebra and Geometry \textbf{1} (2017),
+  no.~1, 2--19, DOI:
+  \href{https://doi.org/10.1137/16M1067457}{\nolinkurl{10.1137/16M1067457}}.
+
+\bibitem{LandsbergMichalek2018}
+\bysame, \emph{A $2n^2 - \log_2(n) - 1$ lower bound for the border rank of
+  matrix multiplication}, International Mathematics Research Notices
+  \textbf{2018} (2018), no.~15, 4722--4733, border rank lower bound
+  $\underline{R}_{\mathbb{C}}(\langle 3,3,3\rangle) \ge 16$; DOI:
+  \href{https://doi.org/10.1093/imrn/rnx025}{\nolinkurl{10.1093/imrn/rnx025}}.
+
+\bibitem{LandsbergOttaviani2013}
+Joseph~M. Landsberg and Giorgio Ottaviani, \emph{Equations for secant varieties
+  of {Veronese} and other varieties}, Annali di Matematica Pura ed Applicata
+  \textbf{192} (2013), no.~4, 569--606, arXiv:1111.4567; Koszul flattenings for
+  tensor rank and border rank; DOI:
+  \href{https://doi.org/10.1007/s10231-011-0238-6}{\nolinkurl{10.1007/s10231-011-0238-6}}.
+
+\bibitem{LandsbergOttaviani2015}
+\bysame, \emph{New lower bounds for the border rank of matrix multiplication},
+  Theory of Computing \textbf{11} (2015), 285--298, border rank lower bounds,
+  not exact bilinear rank; DOI:
+  \href{https://doi.org/10.4086/toc.2015.v011a011}{\nolinkurl{10.4086/toc.2015.v011a011}}.
+
+\bibitem{Mandziuk2026}
+Tomasz Ma{\'n}dziuk, \emph{Border rank lower bounds beyond weak border
+  apolarity}, 2026, arXiv:2609.12121 [math.AG]; Section~6 recovers the complex
+  border-rank lower bound $17$ with a square test; preprint, not peer reviewed.
+
+\bibitem{MassarentiRaviolo2013}
+Alex Massarenti and Emanuele Raviolo, \emph{The rank of $n \times n$ matrix
+  multiplication is at least $3n^2 - 2\sqrt{2}\,n^{3/2} - 3n$}, Linear Algebra
+  and its Applications \textbf{438} (2013), no.~11, 4500--4509, Corrigendum in
+  \emph{Linear Algebra Appl.} 445 (2014), 369--371, DOI:
+  \href{https://doi.org/10.1016/j.laa.2013.12.009}{\nolinkurl{10.1016/j.laa.2013.12.009}};
+  DOI:
+  \href{https://doi.org/10.1016/j.laa.2013.01.031}{\nolinkurl{10.1016/j.laa.2013.01.031}}.
+
+\bibitem{Medley2026}
+Zeke Medley, Anagha Gokul, Quan Luu, and Panagiotis Manolios,
+  \emph{{GPU}-accelerated search for fast matrix multiplication over
+  $\mathbb{F}_2$}, 2026, arXiv:2609.17533v2 [cs.SC]; $\mathbb{F}_2$ flip-plus
+  search, preprint, not peer reviewed.
+
+\bibitem{Pan1966}
+V.~Ya. Pan, \emph{Methods of computing values of polynomials}, Russian
+  Mathematical Surveys \textbf{21} (1966), no.~1, 105--136, DOI:
+  \href{https://doi.org/10.1070/rm1966v021n01abeh004147}{\nolinkurl{10.1070/rm1966v021n01abeh004147}}.
+
+\bibitem{Perminov2026}
+Andrew~Igorevich Perminov, \emph{So many ways to multiply $3 \times 3$
+  matrices: A large dataset of rank-$23$ schemes}, 2026, arXiv:2611.31155
+  [cs.SC], empirical rank-$23$ construction dataset, preprint, not peer
+  reviewed.
+
+\bibitem{Rosowski2023}
+Andreas Rosowski, \emph{Fast commutative matrix algorithms}, Journal of
+  Symbolic Computation \textbf{114} (2023), 302--321, arXiv:1904.07683;
+  commutative non-bilinear $21$-multiplication model, not bilinear tensor rank;
+  DOI:
+  \href{https://doi.org/10.1016/j.jsc.2022.05.002}{\nolinkurl{10.1016/j.jsc.2022.05.002}}.
+
+\bibitem{RudichRousseau2026}
+Isaac Rudich and Louis-Martin Rousseau, \emph{Lower bound of $22$ for $3 \times
+  3$ matrix multiplication over the integers}, 2026, arXiv:2610.01639 [cs.CC],
+  $\mathbb{F}_2$ and integer-coefficient algorithms only, preprint, not peer
+  reviewed.
+
+\bibitem{Shitov2026}
+Yaroslav Shitov, \emph{Determining the tensor rank of $(2,2,m)$ matrix
+  multiplication with {GPT-5.6} {Sol}}, August 2026, Establishes $R_K(\langle
+  2,2,m\rangle)=\lceil 7m/2\rceil$ over every field $K$; preprint, not peer
+  reviewed; DOI:
+  \href{https://doi.org/10.13140/RG.2.2.29432.61441}{\nolinkurl{10.13140/RG.2.2.29432.61441}}.
+
+\bibitem{Sidebottom2026}
+Greg Sidebottom, \emph{51 additions per recursive step for rank-$23$ $3 \times
+  3$ matrix multiplication, machine-checked over arbitrary rings}, 2026,
+  arXiv:2611.12907; additive complexity at fixed $23$ multiplications,
+  preprint, not peer reviewed.
+
+\bibitem{Smirnov2013}
+A.~V. Smirnov, \emph{The bilinear complexity and practical algorithms for
+  matrix multiplication}, Computational Mathematics and Mathematical Physics
+  \textbf{53} (2013), 1781--1795, border rank upper bound
+  $\underline{R}(\langle 3,3,3\rangle) \le 20$, not exact bilinear rank; DOI:
+  \href{https://doi.org/10.1134/S0965542513120129}{\nolinkurl{10.1134/S0965542513120129}}.
+
+\bibitem{Strassen1969}
+Volker Strassen, \emph{Gaussian elimination is not optimal}, Numerische
+  Mathematik \textbf{13} (1969), no.~4, 354--356, DOI:
+  \href{https://doi.org/10.1007/BF02165411}{\nolinkurl{10.1007/BF02165411}}.
+
+\bibitem{Tomar2026}
+Tejasvi~Singh Tomar, \emph{The rank of $3 \times 3$ matrix multiplication over
+  $\mathbb{F}_2$ is $23$}, 2026, arXiv:2610.11823v3 [math.RA]; exact rank over
+  $\mathbb{F}_2$ and (via mod-$2$ reduction and Laderman) $\mathbb{Z}$,
+  preprint, not peer reviewed.
+
+\bibitem{TomarRousseauRudich2026}
+Tejasvi~Singh Tomar, Louis-Martin Rousseau, and Isaac Rudich, \emph{Optimal
+  $3\times 3$ matrix multiplication over $\mathbb{Z}$}, 2026,
+  arXiv:2612.19539v1 [cs.CC]; exact rank over $\mathbb{F}_2$ and $\mathbb{Z}$
+  only, preprint, not peer reviewed.
+
+\bibitem{Tsyganov2026}
+Askar Tsyganov, Uliana Parkina, Sergey Samsonov, and Maxim Rakhuba, \emph{A
+  lower bound for $\langle 3,2,m \rangle$ matrix multiplication}, 2026,
+  arXiv:2609.22054, arbitrary-field rectangular lower bounds, preprint, not
+  peer reviewed.
+
+\bibitem{Wang2026a}
+Chengu Wang, \emph{Automated lower bounds for bilinear complexity over finite
+  fields}, 2026, arXiv:2603.07280 [cs.CC], finite fields only, preprint, not
+  peer reviewed.
+
+\bibitem{Wang2026b}
+\bysame, \emph{A lower bound of $21$ for $3 \times 3$ matrix multiplication
+  over $\mathbb{F}_2$}, 2026, arXiv:2609.06725 [cs.CC], $\mathbb{F}_2$ only,
+  preprint, not peer reviewed.
+
+\bibitem{Winograd1971}
+Shmuel Winograd, \emph{On multiplication of $2 \times 2$ matrices}, Linear
+  Algebra and its Applications \textbf{4} (1971), no.~4, 381--388, DOI:
+  \href{https://doi.org/10.1016/0024-3795(71)90009-7}{\nolinkurl{10.1016/0024-3795(71)90009-7}}.
+
+\bibitem{Yang2026rect}
+Jason Yang, \emph{New lower bounds on tensor rank of $(n,2,m)$ matrix
+  multiplication with {GPT-6}}, 2026, arXiv:2609.14393, arbitrary-field
+  rectangular lower bounds, preprint, not peer reviewed.
+
+\bibitem{Yang2026}
+Shuxing Yang, Rui Zhao, Junyao Wu, Yize Wang, Wenhao Li, Fujia Chen, Taowen
+  Deng, Shenzhan Hong, Yaqi Li, Zichen Li, Jincheng Mi, Yuang Pan, Kaihao Zhu,
+  Junjie Yang, Hongsheng Chen, and Yihao Yang, \emph{A structural proof of the
+  lower bound $21$ for $3 \times 3$ matrix multiplication over $\mathbb{F}_2$},
+  2026, arXiv:2609.18722 [cs.CC], primary bound over $\mathbb{F}_2$, preprint,
+  not peer reviewed.
+
+\end{thebibliography}

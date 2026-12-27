@@ -1,0 +1,39 @@
+mmrank22: A Lower Bound of 22 for 3 x 3 Matrix Multiplication over Every Field
+Copyright 2026 Xiangtian Guan (Beijing Institute of Technology)
+
+Software code, Lean 4 formalizations, and verification scripts in this
+repository are licensed under the Apache License, Version 2.0 (see LICENSE).
+Manuscript prose, figures, and written proof volumes are reserved separately
+under LICENSE-MANUSCRIPT.txt.
+
+-------------------------------------------------------------------------------
+Third-Party Attribution: mmrank21 (Apache License, Version 2.0)
+-------------------------------------------------------------------------------
+The companion Lean 4 workspaces (`Root33` and `Ext`) incorporate and adapt the
+Lean 4 library `MMRank/` from:
+  A lower bound of 21 for 3 x 3 matrix multiplication over every field
+  Upstream repository: https://github.com/AIV5/mmrank21
+  Pinned commit: bcb9b1d3cfb03a7286d5494b4a1fdafe027d2777
+  DOI: 10.5281/zenodo.23324839
+
+Original upstream NOTICE (reproduced verbatim per Apache-2.0 Section 4(d)):
+
+  A lower bound of 21 for 3 x 3 matrix multiplication over every field
+  Copyright 2026 Andrey Ivanov
+
+  This project is licensed under the Apache License, Version 2.0.
+  See LICENSE for the complete terms.
+
+  Lean, mathlib, and other separately installed dependencies retain their
+  own copyright notices and licenses.
+
+Modifications notice (Apache-2.0 Section 4(b)):
+  Copies of `MMRank/` integrated into `Root33/src/MMRank/` (194 files) and
+  `Ext/MMRank/` (195 files) were ported to Lean 4.37.1 / Mathlib commit
+  58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf: 183 files received
+  `set_option autoImplicit false` only, and 11 files received minimal API
+  compatibility edits. The public theorem statement in `PublicTheorem.lean` is
+  unchanged. See THIRD_PARTY_NOTICES.md for the exact list of 11 files.
+
+Lean, Mathlib, and other separately installed dependencies retain their own
+copyright notices and licenses.

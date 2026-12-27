@@ -1,0 +1,8 @@
+'noExact21' depends on axioms: [propext, Classical.choice, Quot.sound]
+noExact21 : ∀ (K : Type u_1) [inst : Field K],
+  ¬∃ U V W, ∀ (A B : Matrix (Fin 3) (Fin 3) K), B * A = ∑ i, ((U i * A).trace * (V i * B).trace) • W i
+'R21.length_ge_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+@R21.length_ge_21 : ∀ {K : Type u_1} [inst : Field K] {ι : Type u_2} [inst_1 : Fintype ι] (U V W : ι → R21.Mat K),
+  (∀ (A B : R21.Mat K), B * A = ∑ i, ((U i * A).trace * (V i * B).trace) • W i) → 21 ≤ Fintype.card ι
+
+EXIT=0

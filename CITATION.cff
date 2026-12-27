@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the accompanying article when using this proof or its Lean 4
+  formalization. Code and scripts are licensed under Apache-2.0 (see LICENSE);
+  manuscript prose and figures are governed separately by LICENSE-MANUSCRIPT.txt.
+title: "A Lower Bound of 22 for 3x3 Matrix Multiplication over Every Field"
+version: "1.1.0-submission"
+authors:
+  - family-names: Guan
+    given-names: Xiangtian
+    affiliation: Beijing Institute of Technology
+license: Apache-2.0
+keywords:
+  - matrix multiplication
+  - bilinear tensor rank
+  - characteristic-free lower bounds
+  - conductor spaces
+  - Koszul flattenings
+  - Lean 4 formalization
+references:
+  - type: software
+    title: "A lower bound of 21 for 3 x 3 matrix multiplication over every field (mmrank21)"
+    authors:
+      - family-names: Ivanov
+        given-names: Andrey
+    year: 2026
+    doi: 10.5281/zenodo.23324839
+    commit: bcb9b1d3cfb03a7286d5494b4a1fdafe027d2777
+    license: Apache-2.0
+    notes: "v0.1.1 release; ported to Lean 4.37.1 for the r <= 20 exclusion."
+  - type: software
+    title: "Lean 4 proof that the bilinear rank of 3 x 3 matrix multiplication is at least 22 over every field (mmrank22)"
+    authors:
+      - family-names: Ivanov
+        given-names: Andrey
+    year: 2026
+    repository-code: "https://github.com/AIV5/mmrank22"
+    commit: 155017bf97c13f192d23ec5da7fecf4e01deab46
+    license: Apache-2.0
+    notes: "Independent unreviewed Lean 4 formalization released December 15, 2026 (no human-readable paper)."
+type: software
+repository-code: "https://github.com/Kisketch/mmrank22-all-fields"
+preferred-citation:
+  type: unpublished
+  title: "A Lower Bound of 22 for 3x3 Matrix Multiplication over Every Field"
+  authors:
+    - family-names: Guan
+      given-names: Xiangtian
+      affiliation: Beijing Institute of Technology
+  year: 2026

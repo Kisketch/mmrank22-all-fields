@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    }
+  ],
+  "spec_version": 1,
+  "texlive_version": "2023",
+  "process": {
+    "compiler": "pdflatex"
+  }
+}

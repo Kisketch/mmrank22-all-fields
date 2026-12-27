@@ -1,0 +1,139 @@
+def StandardRankClaim.{u} : (K : Type u) → [Field.{u} K] → Prop :=
+fun (K : Type u) [inst : Field.{u} K] =>
+  Not
+    (@Exists.{u + 1}
+      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))) →
+        Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+      fun
+        (left :
+          Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))) →
+            Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K) =>
+      @Exists.{u + 1}
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))) →
+          Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+        fun
+          (right :
+            Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))) →
+              Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K) =>
+        @Exists.{u + 1}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))) →
+            Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+          fun
+            (out :
+              Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))) →
+                Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K) =>
+          ∀
+            (a b :
+              Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K),
+            @Eq.{u + 1}
+              (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+              (@HMul.hMul.{u, u, u}
+                (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.{u, 0, 0, 0}
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K
+                  (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@Distrib.toMul.{u} K
+                    (@instDistribOfSemiring.{u} K
+                      (@CommSemiring.toSemiring.{u} K
+                        (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst)))))
+                  (@Semiring.toAddCommMonoid.{u} K
+                    (@CommSemiring.toSemiring.{u} K (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst)))))
+                b a)
+              (@Finset.sum.{0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))))
+                (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                (@Matrix.addCommMonoid.{u, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K
+                  (@Semiring.toAddCommMonoid.{u} K
+                    (@CommSemiring.toSemiring.{u} K (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst)))))
+                (@Finset.univ.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21))))
+                  (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21)))))
+                fun (j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21)))) =>
+                @HSMul.hSMul.{u, u, u} K
+                  (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                  (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                  (@instHSMul.{u, u} K
+                    (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                    (@Matrix.smul.{u, 0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K K
+                      (@instSMulOfMul.{u} K
+                        (@Distrib.toMul.{u} K
+                          (@instDistribOfSemiring.{u} K
+                            (@CommSemiring.toSemiring.{u} K
+                              (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst))))))))
+                  (@HMul.hMul.{u, u, u} K K K
+                    (@instHMul.{u} K
+                      (@Distrib.toMul.{u} K
+                        (@instDistribOfSemiring.{u} K
+                          (@CommSemiring.toSemiring.{u} K
+                            (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst))))))
+                    (@Matrix.trace.{0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K
+                      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (@Semiring.toAddCommMonoid.{u} K
+                        (@CommSemiring.toSemiring.{u} K
+                          (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst))))
+                      (@HMul.hMul.{u, u, u}
+                        (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                        (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                        (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                        (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.{u, 0, 0, 0}
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (@Distrib.toMul.{u} K
+                            (@instDistribOfSemiring.{u} K
+                              (@CommSemiring.toSemiring.{u} K
+                                (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst)))))
+                          (@Semiring.toAddCommMonoid.{u} K
+                            (@CommSemiring.toSemiring.{u} K
+                              (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst)))))
+                        (left j) a))
+                    (@Matrix.trace.{0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K
+                      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (@Semiring.toAddCommMonoid.{u} K
+                        (@CommSemiring.toSemiring.{u} K
+                          (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst))))
+                      (@HMul.hMul.{u, u, u}
+                        (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                        (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                        (Matrix.{0, 0, u} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K)
+                        (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.{u, 0, 0, 0}
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) K
+                          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (@Distrib.toMul.{u} K
+                            (@instDistribOfSemiring.{u} K
+                              (@CommSemiring.toSemiring.{u} K
+                                (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst)))))
+                          (@Semiring.toAddCommMonoid.{u} K
+                            (@CommSemiring.toSemiring.{u} K
+                              (@Semifield.toCommSemiring.{u} K (@Field.toSemifield.{u} K inst)))))
+                        (right j) b)))
+                  (out j)))
+EXIT 0

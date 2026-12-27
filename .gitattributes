@@ -1,0 +1,6 @@
+# Preserve the byte-level release manifests across Windows and Unix.
+* -text
+*.pdf binary
+*.zip binary
+*.xz binary
+*.png binary

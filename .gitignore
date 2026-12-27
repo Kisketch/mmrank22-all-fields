@@ -1,0 +1,27 @@
+# Local dependencies, caches and editor state
+**/.lake/
+**/lake-packages/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.bak
+.env
+.env.*
+.vscode/
+.idea/
+# Temporary manuscript outputs
+01_paper/figures_preview/
+01_paper/**/*.aux
+01_paper/**/*.blg
+01_paper/**/*.log
+01_paper/**/*.out
+01_paper/**/*.toc
+01_paper/**/*.fls
+01_paper/**/*.fdb_latexmk
+01_paper/**/*.synctex.gz

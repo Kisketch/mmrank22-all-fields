@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "decls": {
+    "noExact21": {
+      "file": "R21/Final.lean",
+      "claim": "C001",
+      "reviewed_by": "review_split",
+      "kind": "theorem",
+      "no_hypotheses": true,
+      "role": "statement",
+      "text": "theorem noExact21 (K : Type u) [Field K] : ¬ ∃ U V W : Fin 21 → Matrix (Fin 3) (Fin 3) K, ∀ A B : Matrix (Fin 3) (Fin 3) K, B * A = ∑ i : Fin 21, (Matrix.trace (U i * A) * Matrix.trace (V i * B)) • W i",
+      "sha256": "c10cceb268f54cca76f803772e09f88fa9ede74e083ea56dd5122549fdd41d85"
+    }
+  },
+  "files": {
+    "Cap/EightPlanePencilAndGrouping.lean": {
+      "claim": "C003",
+      "reviewed_by": "review_split",
+      "reason": "cap11: unchanged EightPlaneExteriorGrouping.instFintype only projects a finite enumeration of the given G_idx. The private helpers and proof-local transparency option add no instances.",
+      "sha256": "e6d86fbdcce026d9992b96906dc4d9bd8b07bb4820fad807caedbdad8d47226c"
+    },
+    "Cap/WP1A_ExtSpectralGrouping.lean": {
+      "claim": "C003",
+      "reviewed_by": "review_split",
+      "reason": "cap04: unchanged EightPlaneRegularExtData.instFintype projects the finite enumeration of the given G_idx. Only six projection API references changed.",
+      "sha256": "a9c707810811441219adc6c51089b37204adda3a0d613e53ffc66c71d1692660"
+    },
+    "R21/CMinorA.lean": {
+      "claim": "C006",
+      "reviewed_by": "review_split",
+      "reason": "Kernel21.C.MinorA.A is the Koszul integer matrix for axesA. It is outside No20 imports and cannot capture a local quantified matrix A. All 26 determinant reductions checked by exact integer arithmetic.",
+      "sha256": "3fbdc6c300b9306e0e2704009d7ef4944e3c8cc619caacc6068d2d334283a7ba"
+    },
+    "R21/CMinorB.lean": {
+      "claim": "C006",
+      "reviewed_by": "review_split",
+      "reason": "Kernel21.C.MinorB.A is the Koszul integer matrix for axesB. It is outside No20 imports and cannot capture a local quantified matrix A. All 26 determinant reductions checked by exact integer arithmetic.",
+      "sha256": "0ac28ed401ba9ee0a0a5bbc25def0206f1b3f87647488843e6afda67a1250b35"
+    },
+    "R21/D0DoubleBasic.lean": {
+      "claim": "C007",
+      "reviewed_by": "review_split",
+      "reason": "Kernel21.D0.DoubleChart.W is a chart submodule intersection. The global name map hides it behind SingleChart.W. It does not denote a locally bound input family.",
+      "sha256": "9924c7f0ed61759b50a4aaba3cf0eb314bf27f454b964a608d02ea81000ec506"
+    },
+    "R21/D0Plain.lean": {
+      "claim": "C007",
+      "reviewed_by": "review_split",
+      "reason": "Kernel21.D0.SingleChart.W, V and U are submodule intersections or sums. No matrix family or type parameter in the locked statements refers to them.",
+      "sha256": "ef31eb4fa78c585fea875c59a08a5080186d0c038854d38b06f48fc2bca369ff"
+    },
+    "R21/D4TailBase05.lean": {
+      "claim": "C007",
+      "reviewed_by": "review_split",
+      "reason": "Kernel21.D0.FinalSpace.V is the sum of chart submodules X and Y. It cannot capture the local type V or any matrix family V.",
+      "sha256": "dde7839d1a568da7530f1fa3d8f3df8cb29de17b8e9926e7723226dbfbbaf799"
+    },
+    "R21/SAxes.lean": {
+      "claim": "C009",
+      "reviewed_by": "main-independent-of-Team2-S",
+      "reason": "Checked all R21.S2.Frame declarations. The local abbreviations a, B and Y denote normalized forms, synthesis and a span on the fixed support. Homonymous bound variables in R21.Split, the BA formula and earlier local claims remain bound in their own scopes. SAxes has no syntax or instance changes.",
+      "sha256": "abff73efecba94878b43b8c2b8ff80b844249b025e7541446aa11e554567762a"
+    },
+    "R21/WFixed.lean": {
+      "claim": "C010",
+      "reviewed_by": "main-independent-of-Team2-W",
+      "reason": "R21.W.E abbreviates the physical space of the first conductor. C008 has its own locally bound E, and does not import WFixed. No local syntax or instance changes.",
+      "sha256": "485693d812310e289ad46f80bd4928ccee45a3e4dfc39c4648fd23f88fcc1f3e"
+    },
+    "R21/WAxes.lean": {
+      "claim": "C011",
+      "reviewed_by": "main-independent-of-Team2-W",
+      "reason": "Read all 88 lines from Team2. R21.W.Frame.a,b,c select verified lifts via read_exists and m is the linear input map. R21.Split.exterior_split locally binds a, imports only Mathlib, and does not reference Frame.a. No new axioms, instances or notation.",
+      "sha256": "7bb706b8a32bc2ff0248c58752688cf7682c9d9513120c41f4156bdeb32ef1a4"
+    },
+    "R21/EXBase.lean": {
+      "claim": "C012",
+      "reviewed_by": "main-independent-of-Team2-W",
+      "reason": "Team2 file reviewed in full. Exceptional.I is exactly the support of e.point. Its three lifts use read_exists, and Low is a vector outer product equality. C002 binds its own index type I and C008 its own finite set I. Both statements already exist in Gpack20 without EXBase. No new instances, notation, or axioms.",
+      "sha256": "727872e75edee8fdbbd581d08425ec4cbaa21d78374136bb6e09480aecd9b631"
+    },
+    "R21/GDIdentify.lean": {
+      "claim": "C013",
+      "reviewed_by": "main-independent-of-Team2-GD",
+      "reason": "Read the full team 2 source. Column.x is J times a in the local double branch. The local x in C003 predates and does not import this file. No instance, syntax or axiom changes.",
+      "sha256": "3bd5c54a0b3d46e7bb3095311ee8a303ec1ea17289889d6dba33f771b42b1116"
+    },
+    "R21/GDMotion.lean": {
+      "claim": "C013",
+      "reviewed_by": "main-independent-of-Team2-GD",
+      "reason": "Read full Chart, Motion and GDLine sources. Chart.W is the explicit two-term combination of fixed columns, Chart.V is a read of an existing V coefficient. Existing frozen claims use locally bound V and W and are byte identical to their pre-GDMotion sources. No instance, syntax or axiom changes.",
+      "sha256": "1690c6baf65fb855099100a78fcd57a887c992743a10e0df73e8f78d87fe4fb5"
+    },
+    "R21/GDBasis.lean": {
+      "claim": "C014",
+      "reviewed_by": "main-independent-of-Team2-GD",
+      "reason": "Reviewed the entire file. Axes.u is a scalar dot product coordinate. The pre-existing frozen statements have a universe u and do not import GDBasis. No syntax, instance, or axiom changes.",
+      "sha256": "00b9708e26f88ab728d8533968f262d5fe664e7d91925b6064fe22f39bb12950"
+    },
+    "R21/GDSecant.lean": {
+      "claim": "C014",
+      "reviewed_by": "main-independent-of-Team2-GD",
+      "reason": "Reviewed the entire file. Axes.U is a difference of weighted vector columns. The earlier statements bind their own coefficient family U and do not import GDSecant. No syntax, instance or axiom changes.",
+      "sha256": "a931f9c3d538ba16217174f9cc6bac2bf6de622f0abbe610dad901c9a7ea1351"
+    }
+  }
+}

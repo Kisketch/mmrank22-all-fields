@@ -81,6 +81,8 @@ def check_hygiene_and_sha256() -> None:
         if path.suffix.lower() in text_exts or path.name in {"LICENSE", "NOTICE"}:
             data = path.read_text(encoding="utf-8", errors="ignore")
             data = data.replace("https://github.com/Kisketch/mmrank22-all-fields", "")
+            # Allow the exact visible LaTeX label for the current release only.
+            data = data.replace(r"\nolinkurl{github.com/Kisketch/mmrank22-all-fields}", "")
             for tok in forbidden:
                 if tok in data:
                     leaks.append((str(path.relative_to(ROOT)), tok))

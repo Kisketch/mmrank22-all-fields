@@ -720,7 +720,7 @@ This calculation served as a practical falsification test throughout the develop
 \footnotesize
 \caption{Scope-grouped glossary of principal symbols across the pure-mathematics proof (\cref{sec:setup,sec:cap,sec:d0,sec:closure} and Appendices~\ref{app:short}--\ref{app:upper}) and the formalization summary (\cref{sec:lean}). Section-local symbols are isolated explicitly to prevent confusion with global objects.}
 \label{tab:notation}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.05cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.11cm}@{}}
 \toprule
 Symbol & Scope & Definition / Role & Where Introduced \\
 \midrule
@@ -5141,7 +5141,7 @@ Across all core modules of \texttt{Root33} and \texttt{Ext}:
   \item \texttt{autoImplicit = false} is enforced;
   \item static scanning confirms no occurrences of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{extern};
   \item \texttt{\#print axioms} on \texttt{noExact21}, \texttt{bilinearLengthAtLeast22}, and \texttt{rank333\_in\_22\_23} returns only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]};
-  \item static review of \texttt{Ext} checked all three local typeclass instances (\nolinkurl{EightPlaneExteriorGrouping.instFintype}, \nolinkurl{EightPlaneRegularExtData.instFintype}, and an isolated \nolinkurl{Rank333.CommRing}~\texttt{Int}), confirming none shadows global Mathlib instances, and verified that the twelve local \nolinkurl{backward.isDefEq.respectTransparency}~\texttt{false} options affect elaboration only without altering kernel checking.
+  \item static review of \texttt{Ext} checked all three local typeclass instances (\nolinkurl{EightPlaneExteriorGrouping.instFintype}, \nolinkurl{EightPlaneRegularExtData.instFintype}, and an isolated \nolinkurl{Rank333.CommRing} \texttt{Int}), confirming none shadows global Mathlib instances, and verified that the twelve local \nolinkurl{backward.isDefEq.respectTransparency}~\texttt{false} options affect elaboration only without altering kernel checking.
 \end{itemize}
 Fresh external kernel replay is performed via \texttt{lake env leanchecker --fresh -v} on both \texttt{R21.Final} and \texttt{Unified}. The import closures of \texttt{R21.Final} and \texttt{Unified} are limited to the length-$21$ exclusion and the length-$23$ upper bound.
 
@@ -5170,6 +5170,9 @@ Rank interval & \texttt{rank333\_in\_22\_23} & \texttt{Unified} in the \texttt{E
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\FloatBarrier
+The offline suite checks the two unimodular $26\times 26$ integer minors, the dependency graph, the $G_6$ orientations and profiles, and the exact rational examples. For the two $D_0$ case tables (\texttt{35.csv} and \texttt{17.csv}), it checks row counts and file integrity. \Cref{app:matching} gives the mathematical justifications.
 
 \subsection{Comparison with Ivanov's Lean~4 formalization}\label{sec:comparison-ivanov}
 Contemporaneously with this work, on December~15, 2026, A.~Ivanov posted a Lean~4 formalization (\nolinkurl{AIV5/mmrank22}, commit \nolinkurl{155017bf97c1}~\cite{Ivanov2026mmrank22}) proving the same all-fields lower bound $R_k(\langle 3,3,3\rangle) \ge 22$ via a different $16$-index two-check rectangle reduction ($\ge 13$ active terms forced by two rank-$1$ checks), without an accompanying written paper. It is encouraging that three genuinely different paths---Ivanov's rectangle reduction, the written $D_0$-first proof in \cref{sec:cap,sec:d0,sec:closure}, and our \texttt{Root33} fiber-squeeze formalization in \cref{sec:lean}---converge on the same bound from Ivanov's conductor-space starting point~\cite{Ivanov2026}:
@@ -5204,9 +5207,9 @@ I am a student at Beijing Institute of Technology and thank Beijing Institute of
 
 \subsection{Disclosure on AI Use}
 
-AI tools were used during this project for literature searches, English exposition, diagram drafting, exploratory development of the capacity, support, and conductor arguments (\cref{sec:cap,sec:d0,sec:closure} and appendices), and assistance with Lean~4 formalization (\cref{sec:lean}). The accompanying offline verification suite independently checks the two unimodular $26\times 26$ integer minors, the finite dependency graph and $G_6$-orientation/profile enumerations, and the exact rational worked examples (\cref{tab:trace}); for the two archived $D_0$ case tables (\texttt{35.csv} and \texttt{17.csv}) it checks row counts and file integrity, while the mathematical justifications for all cases appear in \cref{app:matching}. The formalized theorems were checked by the Lean~4.37.1 kernel and \texttt{leanchecker --fresh -v}, and I reviewed the manuscript structure, mathematical claims, and bibliographic metadata. I take full responsibility for the mathematical correctness of this article and the accuracy of all citations.
+I used AI tools for manuscript preparation, figures, literature searches, proof development (Sections~\ref{sec:cap}--\ref{sec:closure} and the appendices), and Lean formalization (Section~\ref{sec:lean}). I take responsibility for all content.
 
-\FloatBarrier
+\clearpage
 \appendix
 \crefalias{section}{appendix}
 \section{Ivanov's lower bound and minimality at length twenty-one}\label{app:short}

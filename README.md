@@ -68,20 +68,20 @@ This checks in a few seconds:
 Both Lean workspaces pin `leanprover/lean4:v4.37.1` and Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` (see `03_lean_formalization/README.md` for details):
 
 ```bash
-# 1. Core length-21 exclusion (noExact21)
+# 1. Core length-21 exclusion (noExact21; 9,053 Lake jobs)
 cd 03_lean_formalization/01_core_noExact21_Root33/Root33/src
-lake exe cache get
-lake build R21.Final
+lake exe cache get R21.Final
+lake build R21
 lake env leanchecker --fresh -v R21.Final
 
-# 2. Unified all-field interval [22, 23] (rank333_in_22_23)
+# 2. Unified all-field interval [22, 23] (rank333_in_22_23; 9,081 Lake jobs)
 cd ../../../02_unified_22_to_23_Ext
-lake exe cache get
+lake exe cache get Unified
 lake build Unified
 lake env leanchecker --fresh -v Unified
 ```
 
-Checking `#print axioms noExact21`, `#print axioms bilinearLengthAtLeast22`, and `#print axioms rank333_in_22_23` returns only `[propext, Classical.choice, Quot.sound]` (recorded in `05_verification_records/`).
+Both packaged workspaces (`Root33` and pruned `Ext`) were cold-replayed end-to-end directly from the release archive, exiting `0` on `lake build` and `lake env leanchecker --fresh -v`. Checking `#print axioms` on `noExact21`, `rootMatchesStandard`, `bilinearLengthAtLeast22`, `Rank333.laderman_is_valid`, and `rank333_in_22_23` returns only `[propext, Classical.choice, Quot.sound]` (full cold-replay transcripts recorded in `05_verification_records/`). On Windows, extract to a short path (e.g., `C:\mmrank22\`) to avoid the 260-character path limit; see `03_lean_formalization/README.md` for details.
 
 ---
 

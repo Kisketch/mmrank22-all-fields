@@ -1,15 +1,39 @@
-'noExact21' depends on axioms: [propext, Classical.choice, Quot.sound]
+# Cold Release Replay Transcript: Pruned Ext (1,143 .lean modules, Unified import closure)
+# Source: Extracted directly from the packaged release archive (03_lean_formalization/02_unified_22_to_23_Ext)
+# Toolchain: Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+# Mathlib: rev 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+# Date: 2026-12-27
+
+$ lake exe cache get Unified
+Decompressed 3380 already-cached file(s)
+Completed successfully!
+EXIT=0
+
+$ lake build Unified
+Build completed successfully (9081 jobs).
+EXIT=0
+
+$ lake env leanchecker --fresh -v Unified
+replaying Unified with --fresh
+EXIT=0 (538.9s)
+
+$ lake env lean --stdin   # import Unified; #check & #print axioms on all 5 main endpoints
 noExact21 : ∀ (K : Type u_1) [inst : Field K],
   ¬∃ U V W, ∀ (A B : Matrix (Fin 3) (Fin 3) K), B * A = ∑ i, ((U i * A).trace * (V i * B).trace) • W i
-'bilinearLengthAtLeast22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'noExact21' depends on axioms: [propext, Classical.choice, Quot.sound]
+rootMatchesStandard : ∀ (K : Type u_1) [inst : Field K], StandardRankClaim K
+'rootMatchesStandard' depends on axioms: [propext, Classical.choice, Quot.sound]
 bilinearLengthAtLeast22 : ∀ (K : Type u_1) [inst : Field K] (I : Type u_2) [inst_1 : Fintype I]
   (L R : I → Matrix (Fin 3) (Fin 3) K →ₗ[K] K) (W : I → Matrix (Fin 3) (Fin 3) K),
   (∀ (A B : Matrix (Fin 3) (Fin 3) K), A * B = ∑ i, ((L i) A * (R i) B) • W i) → 22 ≤ Fintype.card I
-'rank333_in_22_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bilinearLengthAtLeast22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank333.laderman_is_valid : ∀ (K : Type u_1) [inst : Rank333.CommRing K],
+  Rank333.IsMatrixMulScheme (Rank333.liftScheme K Rank333.ladermanU Rank333.ladermanV Rank333.ladermanW)
+'Rank333.laderman_is_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 rank333_in_22_23 : ∀ (K : Type u_1) [inst : Field K],
   (∀ {I : Type u_2} [inst_1 : Fintype I] (a b : I → Matrix (Fin 3) (Fin 3) K →ₗ[K] K)
       (W : I → Matrix (Fin 3) (Fin 3) K),
       (∀ (A B : Matrix (Fin 3) (Fin 3) K), A * B = ∑ i, ((a i) A * (b i) B) • W i) → 22 ≤ Fintype.card I) ∧
     ∃ a b W, ∀ (A B : Matrix (Fin 3) (Fin 3) K), A * B = ∑ i, ((a i) A * (b i) B) • W i
-
+'rank333_in_22_23' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT=0

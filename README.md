@@ -1,11 +1,15 @@
 # A Lower Bound of 22 for $3 \times 3$ Matrix Multiplication over Every Field
 
 **Author:** Xiangtian Guan (Student, Beijing Institute of Technology, Beijing, China) · **Email:** `1120262005@bit.edu.cn` · **ORCID:** [0009-0003-5750-4998](https://orcid.org/0009-0003-5750-4998)  
-[Read the manuscript (PDF, 143 pages)](01_paper/main.pdf) · [Proof map](CLAIMS_MAP.md) · [Lean replay](03_lean_formalization/README.md) · [Verification records](05_verification_records/) · [Repository](https://github.com/Kisketch/mmrank22-all-fields)
+[Read the manuscript (PDF, 145 pages)](01_paper/main.pdf) · [Proof map](CLAIMS_MAP.md) · [Lean replay](03_lean_formalization/README.md) · [Verification records](05_verification_records/) · [Repository](https://github.com/Kisketch/mmrank22-all-fields)
 
 **Status:** Research manuscript and accompanying code (December 2026). The result concerns exact bilinear rank over arbitrary fields; whether 22 products suffice over $\mathbb{Q}$ or $\mathbb{C}$ remains open.
 
 ---
+
+## Revision 1.2.0
+
+The December 28 revision expands the descent proof in Appendix D, clarifies the support and dimension counts in Section 4 and Appendix B, and makes the coordinate convention for the Koszul map explicit. The rank interval, Lean sources and archived kernel replay logs are unchanged. Section 7.5 retains the current two-sentence disclosure. The DOI in Section 7 identifies the earlier archive of the formalization and verification records.
 
 ## Main Result & Significance
 
@@ -16,7 +20,7 @@ $$22 \le R_k(\langle 3, 3, 3 \rangle) \le 23.$$
 - **Historical & theoretical significance:** Narrows the 50-year general-field problem between Laderman (1976, $\le 23$) and Bläser (2003, $\ge 19$) / Ivanov (2026, $\ge 21$) to $\{22, 23\}$ in every characteristic, lifting prior restricted-domain bounds ($\ge 22$ over $\mathbb{Z}$, $= 23$ over $\mathbb{F}_2$ and $\mathbb{Z}$) to the universal all-fields quantifier $\forall k$.
 - **Strassen direct-recursion threshold & search impact:** Fix a field $k$ and a length-$r$ exact bilinear formula for $3\times 3$ matrix multiplication over $k$. For $n = 3^m$, direct block recursion over $k$ (or any unital associative $k$-algebra) makes $r^m = (3^m)^{\log_3 r} = n^{\log_3 r}$ scalar multiplication calls. Because $\log_3 21 \approx 2.7712 < \log_2 7 \approx 2.8074 < \log_3 22 \approx 2.8136$ ($3^{\log_2 7} \approx 21.85$), ruling out $r = 21$ over every field shows that no fixed exact bilinear $3 \times 3$ base formula over any field can beat Strassen's $2\times 2$ direct-recursion exponent $\log_2 7$, and rules out exact bilinear $3\times 3$ searches of length $\le 21$ over every field. This concerns direct recursion with a fixed base formula and gives no general lower bound on $\omega$.
 
-The manuscript (`01_paper/main.pdf`, 143 pages) is **completely self-contained**: every theorem, capacity minor ($26\times 26$ unimodular $\mathbb{Z}$-Koszul pivots), cross-slot intersection case ($35$ zero-set cells and $17$ boundary tuples), pencil disjunction, algebraic descent calculation, terminal projection contradiction, and Laderman's $23$-term integral upper-bound table appears in full in the paper without external file dependencies.
+The manuscript (`01_paper/main.pdf`, 145 pages) is **completely self-contained**: every theorem, capacity minor ($26\times 26$ unimodular $\mathbb{Z}$-Koszul pivots), cross-slot intersection case ($35$ zero-set cells and $17$ boundary tuples), pencil disjunction, algebraic descent calculation, terminal projection contradiction, and Laderman's $23$-term integral upper-bound table appears in full in the paper without external file dependencies.
 
 ### Relation to Prior & Contemporaneous Work
 
@@ -34,7 +38,7 @@ The author is a student at Beijing Institute of Technology and thanks Beijing In
 
 | Path | Contents |
 |---|---|
-| `01_paper/main.pdf` | Compiled 143-page self-contained manuscript (0 LaTeX/BibTeX errors; 0 undefined references or citations; embedded PDF title/author/ORCID metadata) |
+| `01_paper/main.pdf` | Compiled 145-page self-contained manuscript (0 LaTeX/BibTeX errors; 0 undefined references or citations; embedded PDF title/author/ORCID metadata) |
 | `01_paper/main.tex`, `references.bib`, `main.bbl`, `00README.json`, `figures/` | Complete LaTeX source, 51 verified BibTeX references, and 6 exact-data vector PDF figures |
 | `01_paper/scripts/` | Exact figure generator (`generate_figures.py`) and worked-example verifier (`verify_examples.py`) |
 | `03_lean_formalization/` | Pinned Lean 4.37.1 proof sources (2,278 `.lean` files total): `01_core_noExact21_Root33/Root33/src/` (1,133 `.lean` files, `noExact21`), `01_core_noExact21_Root33/Type33/` (2 `.lean` files, specification bridge), and `02_unified_22_to_23_Ext/` (1,143 `.lean` files transitively imported by `Unified`, `rank333_in_22_23`) |
@@ -81,7 +85,7 @@ lake build Unified
 lake env leanchecker --fresh -v Unified
 ```
 
-Both packaged workspaces (`Root33` and pruned `Ext`) were cold-replayed end-to-end directly from the release archive, exiting `0` on `lake build` and `lake env leanchecker --fresh -v`. Checking `#print axioms` on `noExact21`, `rootMatchesStandard`, `bilinearLengthAtLeast22`, `Rank333.laderman_is_valid`, and `rank333_in_22_23` returns only `[propext, Classical.choice, Quot.sound]` (full cold-replay transcripts recorded in `05_verification_records/`). On Windows, extract to a short path (e.g., `C:\mmrank22\`) to avoid the 260-character path limit; see `03_lean_formalization/README.md` for details.
+The archived verification records show that both workspaces (`Root33` and pruned `Ext`) were cold-replayed end-to-end, exiting `0` on `lake build` and `lake env leanchecker --fresh -v`. Checking `#print axioms` on `noExact21`, `rootMatchesStandard`, `bilinearLengthAtLeast22`, `Rank333.laderman_is_valid`, and `rank333_in_22_23` returns only `[propext, Classical.choice, Quot.sound]` (full cold-replay transcripts recorded in `05_verification_records/`). On Windows, extract to a short path (e.g., `C:\mmrank22\`) to avoid the 260-character path limit; see `03_lean_formalization/README.md` for details.
 
 ---
 

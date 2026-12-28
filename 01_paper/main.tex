@@ -368,7 +368,7 @@ The Lean development proves its own reductions and closes the remaining cases by
 Ivanov's argument~\cite{Ivanov2026} for length $20$ suggests looking first at the supports of the smallest tests. Three features of length $21$ determine our choice of proof.
 
 \begin{enumerate}
-  \item \textbf{A line can carry a fourth label.} The bound $R_K(\langle3,2,3\rangle)\ge15$ gives $3\delta\le m\le r-18+\delta$ in the notation of \cref{thm:cap7}. At length $20$ this gives $m\le3$. At length $21$ it permits $\delta=1$ and $m=4$. Two triples on the same line need no longer exhaust that line.
+  \item \textbf{A line can carry a fourth label.} Let $G$ be the $m$ labels on the line and $\delta=\dim\ker\gamma_{G^c}$. The inclusion $Q\otimes L\subseteq\Span V_G$ in the proof of \cref{thm:cap7}(1) gives $3\delta\le m$. The rectangular bound $R_K(\langle3,2,3\rangle)\ge15$ gives $m\le r-18+\delta$. Thus $m\le3$ at length $20$, while length $21$ allows $\delta=1$ and $m=4$.
   \item \textbf{Seven labels can fill the plane bound.} A pair of tests on disjoint sets of three and four labels would attain the bound of seven. We exploit the equality case, which constrains the fourteen labels outside that plane.
   \item \textbf{The representative must remain fixed.} At length $20$, Ivanov~\cite{Ivanov2026} could minimize the rank sum $\sum_i \rk U_i$ because the entire contradiction stayed inside a single orientation. At length $21$, however, the contradiction only closes when we compare supports of rank-$1$ tests discovered in \emph{different} slots and orientations---for instance, asserting that a strict triple in $A$ and a strict triple in $B$ share a common index $i \in \{1,\dots,21\}$. Re-optimizing the rank sum separately in each orientation destroys that comparison immediately: an isomorphism or shear that lowers $\sum_i \rk U_i$ mixes terms across indices and can move a witness from one label set to an unrelated one. We therefore apply rank-sum minimization solely in the preliminary exclusion of length $20$ (\cref{app:short}); from \cref{sec:cap} onward, one decomposition $\{(U_i,V_i,W_i)\}_{i=1}^{21}$ stays frozen across all six $G_6$ orientations.
 \end{enumerate}
@@ -591,7 +591,7 @@ We record the three fundamental integer invariants
   e \;=\; \dim_{K(\eta)} E \;=\; \dim_{K(\eta)} \gamma^{-1}(E), \qquad
   z \;=\; \dim_{K(\eta)} Z.
 \]
-Intuitively, the conductor spaces act as an algebraic microscope for hidden low-rank supports on the fixed index set $\{1,\dots,r\}$. If a small subset $J$ of first factors $U_i$ all map into a single line $Kp$, then the readings $m_u = (u^\top U_i \eta)_i$ are proportional on $J$; multiplying a $J$-supported output word $g \in \Gamma$ by any $m_u \in M$ merely rescales it, so it stays inside $\Gamma$ and produces a word $w \in D = \Gamma : M$ localized on $J$ (as seen concretely on the three disjoint supports in \cref{ex:strassen-laderman} below). Conversely, $D$ captures every coordinate pattern stable under multiplication by $M$ without knowing $J$ in advance, and the growth $e - d = \dim(MD) - \dim D$ measures how far the configuration deviates from a direct sum of line-supported blocks. Dual to this, $Z = B_\eta : M$ detects $B$-side patterns compatible with $M$ inside the hyperplane $B\eta = 0$; whenever $z \ge 1$, the second reciprocity law below couples the $U_i$ and $V_i$ slots tightly.
+Suppose the columns $U_i\eta$ for $i\in J$ are nonzero and lie on one line. Choose $m_0\in M$ nonzero at every label in $J$. Given $g\in\Gamma$ supported on $J$, set $w_i=g_i/m_0(i)$ on $J$ and $w_i=0$ elsewhere. For each $m\in M$ the ratio $m/m_0$ is constant on $J$, so $m\odot w\in Kg\subseteq\Gamma$ and $w\in D$. See the three disjoint supports in \cref{ex:strassen-laderman}. The growth $e-d=\dim(MD)-\dim D$ measures the increase in dimension under multiplication by $M$. The second conductor $Z=B_\eta:M$ records the analogous condition with target $B_\eta$.
 
 How do the two conductor spaces constrain a fixed list? Each $w \in D$ defines a linear map $u \mapsto C_w(u) \in \Hom(S,P)$ via $\gamma(C_w(u)) = m_u \odot w$, and each $b \in Z$ defines $u \mapsto B_b(u) \in \Hom(Q,S)$ via $\beta(B_b(u)) = m_u \odot b$ with $B_b(u)\eta = 0$. Coordinatewise commutativity $m_u \odot m_v = m_v \odot m_u$ combined with~\eqref{eq:ac-cb} immediately yields the \emph{two reciprocity laws}:
 \begin{equation}\label{eq:reciprocity}
@@ -730,7 +730,7 @@ $\eta$ (or $t$ in App.~\ref{app:constancy}--\ref{app:terminal}) & Global & Gener
 $R_3, S_m, G_6$ & Global & Cyclic shift and transpose swap generating $S_3$ on $\{1,\dots,21\}$ & \cref{lem:six-orient} \\
 $M, \Gamma, B_\eta$ (or $B_F$) & Global & Multiplier space, output image $\im\gamma$, $\eta$-annihilating $B$-coords. & \eqref{eq:base-spaces} \\
 $D, E, \mathcal{E}, Z$ & Global & Conductors $\Gamma:M$, $MD$, $\gamma^{-1}(MD)$, $B_\eta:M$; dims.\ $(d,e,z)$ & \eqref{eq:conductors}--\eqref{eq:second-conductor} \\
-$Q_i(T), F_i(T)$ & Global & Sandwich operators $F_i(T)=V_iTU_i$ and $Q_i(T)=V_iTU_i\eta$ & \cref{sec:setup} \\
+$Q_i(T), F_i(T)$ & Global & Sandwich operators $F_i(T)=V_iTU_i$ and $Q_i(T)=V_iTU_i\eta$ & \S3.1, \S\ref{sec:word-detail} \\
 \midrule
 $r(D)$ & \S\ref{sec:small-family} local & Minimum rank-$1$ span size containing $D\otimes I_3$ & \cref{prop:small-family} \\
 $D_H, \mathcal{Z}, r', K_1(D_H)$ & \S\ref{sec:cap} local & $H^\perp$, zero scheme $\mathcal{Z}\subset\PP^2\times\PP^2$, $r'\le 13$, $30\times 30$ Koszul map & \cref{thm:cap4} \\
@@ -1086,7 +1086,7 @@ span dimensions of the $b_i,c_i$, respectively.
 The coefficient identity gives
 \[
              \sum_{j\in J}\bar U_j\otimes b_j\otimes c_j=0.
-\]
+\] Here $\bar U_j\ne0$ for every $j\in J$, by the definition of the complement of the cross.
 Choose $u$ basis labels for the $b_j$. Contract against each dual
 basis vector, then against a functional taking value one on the
 corresponding $\bar U_j\ne0$. Each selected $c_j$ belongs to the
@@ -1122,7 +1122,12 @@ $y$-component gives a relation on the active second factors.
 products span all active $y_i$, since each active $\bar c_i\ne0$.
 On the other hand, projecting $V$ to its first row modulo
 $L_b=\Span\{b_j:j\in J\}$ and contracting $y$ by any nonzero
-functional on $P'$ gives a matrix of rank $3-u$. Indeed the
+functional $\ell$ on $P'$ gives a matrix of rank $3-u$. Indeed, extend $\ell$ by zero on $p_0$ to $\tilde\ell$. For dual bases $s_\alpha,s^\alpha$ of $S,S^*$, the contraction is
+\[
+ \sum_{i\in I}\ell(y_i)[b_i]\otimes W_i
+ =\sum_{\alpha=1}^3[s^\alpha]\otimes(s_\alpha\tilde\ell).
+\]
+It represents $s\mapsto s\tilde\ell$ on $L_b^\perp$, which is injective. Equivalently, the
 result pairs the surviving rows with the corresponding column
 of $W$ in a basis adapted to the functional.
 
@@ -1214,7 +1219,7 @@ $u$ and $c e_1^\top$. The free row $u$ forces the $B$ readings to
 separate all matrices. Kill six readings independent on the last two
 rows by making those rows linear functions of the first row $b$.
 Setting $u=a e_1^\top$ leaves the six independent outputs $(ab,cb)$
-with at most four terms.
+with at most four terms. Indeed $m\le6+t=10$ before these six cancellations. Taking $(a,c)=(1,0),(0,1)$ and the three coordinate rows for $b$ gives all six output units.
 
 Thus $m\le9$. At $m=9$ we have $t=3$. At $m=8$, $h\le2$, and
 $t\ge3$ would require nine terms. To see this last bound, compress
@@ -1354,7 +1359,7 @@ has a one-dimensional kernel. On any group where it is nonzero,
 $\Phi_C(A)z=A(Cz)$ implies that evaluation at $z$ identifies
 $\Bcal_g$ with $Q$. Hence $[C]\mapsto Cz$ is injective there.
 Two independent images would require six independent readings of $A$
-on $3+2=5$ labels. Thus $d_g=1$. If a group accounts for the kernel,
+on $3+2=5$ labels: for independent $C_1z,C_2z$, the map $A\mapsto(A C_1 z,A C_2 z)$ is onto $Q^2$. Here injectivity already rules out $d_g=3$. Thus $d_g=1$. If a group accounts for the kernel,
 the other at least $12-4=8$ exterior labels annihilate every
 $C\in R$ with $Cz=0$. Their $W_j$ lie in the cross
 $Kz\otimes P^*+S\otimes Kx$, contrary to part~(2).
@@ -1420,7 +1425,7 @@ span at least one, since otherwise $aS^*\subseteq T$. The two-sided
 count in part~(2) therefore applies directly and gives $7+3+1\le10$, a
 contradiction.
 
-For $T=F\otimes Ks$, write $S^*=Ks\oplus L$ and project away $Qs$
+For $T=F\otimes Ks$, write $S^*=Ks\oplus L$ and project onto $Q\otimes L$ along $Qs$
 by $\pi$. The space $E_G=\pi(\Span V_G)$ has dimension at most two.
 Indeed the visible maps $C\mapsto\gamma_i(C)V_i$ span a space
 containing the six-dimensional family $C\mapsto AC$ on $T$, killed
@@ -1636,7 +1641,7 @@ and $E_0=Hf_0$.
 No single group can supply both first row directions, as that would
 require $6\le2+2$. Two groups $g,h$ supplying them now give
 $H\otimes S^*=\Bcal_g+\Bcal_h+E_0$ with $6=2+2+2$.
-The eight-label bound on the plane $H$ forces $d_g=d_h=1$. Every other projection
+The exclusion of nine labels already proved gives $8\ge 2+(2+d_g)+(2+d_h)$ on the plane $H$, counting the two labels of $E_0$ and both exterior groups. Thus $d_g=d_h=1$. Every other projection
 $P_l$ sends this space into $K L_l(f_0)$, hence cannot supply a
 first row, which would require two dimensions modulo $E_0$.
 The two remaining relation dimensions therefore come from two
@@ -1696,7 +1701,7 @@ If $r(D)\le12$ for a five-dimensional $D$, take two independent coefficient form
 \end{proof}
 
 \subsection{General \texorpdfstring{$4$}{4}-dimensional subspaces via unimodular \texorpdfstring{$\ZZ$}{Z}-Koszul minors}
-Why is the general $4$-dimensional bound the hardest hurdle in \cref{sec:cap}? Unlike lines, crosses, and planes, an arbitrary $4$-space $H \subset \Mat_3(K)$ can contain invertible matrices, leaving no projection to a smaller rectangular format. To handle triple $(3,5,0)$ in \cref{prop:witnesses}, we turn to the first Koszul flattening $K_1(D_H)$ of Landsberg and Ottaviani~\cite{LandsbergOttaviani2013,Landsberg2017}, a $30\times 30$ matrix whose rank feeds directly into the budget $6r' \ge 3\rk K_1(D_H) + \text{(surplus)}$. To contradict $6\cdot 13 = 78$, one needs $\rk K_1(D_H) \ge 26$. Over a fixed characteristic-$0$ field, a generic $26\times 26$ minor is nonzero and ends the argument at once; over an \emph{arbitrary} field, however, that minor could be divisible by $2$, $3$, or another stubborn prime $p$ and vanish. Our workaround is geometric degeneration over $\ZZ$: any $4$-space $H$ whose zero scheme $\mathcal{Z}$ has positive dimension contains the canonical symmetric block $H_0 = \Span\{E_{00}, E_{11}, E_{01}+E_{10}\}$, and a one-parameter scaling sends $H_0 + KH'$ to one of just \emph{two} explicit integer limit spaces whose annihilators are $\Bcal_1$ and $\Bcal_2$ (\cref{tab:minors}). Because each limit admits a $26\times 26$ submatrix of determinant $\pm 1$, the lower bound $k_0 \ge 26$ holds uniformly over $\Spec\ZZ$---including in characteristic~$2$ and over imperfect fields. (Throughout this subsection, $D_H := H^\perp$, $\mathcal{Z} \subset \PP^2 \times \PP^2$, and $r' \le 13$ are local symbols distinct from the conductors $D, Z$ and length $r = 21$; matrix indices are \emph{0-indexed} in $\{0,1,2\}$ to match \cref{tab:minors}.)
+Why is the general $4$-dimensional bound the hardest hurdle in \cref{sec:cap}? Unlike lines, crosses, and planes, an arbitrary $4$-space $H \subset \Mat_3(K)$ can contain invertible matrices, leaving no projection to a smaller rectangular format. To handle triple $(3,5,0)$ in \cref{prop:witnesses}, we turn to the first Koszul flattening $K_1(D_H)$ of Landsberg and Ottaviani~\cite{LandsbergOttaviani2013,Landsberg2017}, a $30\times 30$ matrix whose rank feeds directly into the budget $6r' \ge 3\rk K_1(D_H) + \text{(surplus)}$. To contradict $6\cdot 13 = 78$, one needs $\rk K_1(D_H) \ge 26$. We need a rank bound uniform in the characteristic. Under the contradiction hypothesis below, we first establish full support and exclude one-dimensional readings on both sides. If the zero scheme $\mathcal Z$ then has positive dimension, we show over the algebraic closure that independent changes of bases put the symmetric block $H_0 = \Span\{E_{00}, E_{11}, E_{01}+E_{10}\}$ inside $H$. A one-parameter scaling sends $H_0 + KH'$ to one of just \emph{two} explicit integer limit spaces whose annihilators are $\Bcal_1$ and $\Bcal_2$ (\cref{tab:minors}). Because each limit admits a $26\times 26$ submatrix of determinant $\pm 1$, the lower bound $k_0 \ge 26$ holds uniformly over $\Spec\ZZ$---including in characteristic~$2$ and over imperfect fields. (Throughout this subsection, $D_H := H^\perp$, $\mathcal{Z} \subset \PP^2 \times \PP^2$, and $r' \le 13$ are local symbols distinct from the conductors $D, Z$ and length $r = 21$; matrix indices are \emph{0-indexed} in $\{0,1,2\}$ to match \cref{tab:minors}.)
 
 \begin{theorem}[Universal $4$-Dimensional Subspace Capacity]\label{thm:cap4}
 In any exact length-$21$ decomposition of $\langle 3,3,3\rangle$ over an arbitrary field $K$, every $4$-dimensional subspace $H \subset \Mat_3(K)$ contains at most $7$ factors $U_i$ (and symmetrically for $V_i$ and $W_i$). More generally, every subspace of dimension $b \le 4$ contains at most $b + 3$ factors.
@@ -1745,7 +1750,7 @@ $R(\ker LR)\subseteq\ker L$ and $\rk(LR)=3k_0$, the bound follows. Here $6r'=78$
 
 Now let $\mathcal{Z} \subset \PP^2 \times \PP^2$ be the closed subscheme cut out by the five bilinear equations $u^\top X_j v = 0$ ($j = 0,\dots,4$). Because $D_H$ has no $1$-dimensional reading, both projections from $\mathcal{Z}$ to $\PP^2$ are closed immersions. Indeed, near each point at least two of the columns $X_j v$ are independent. Two of their coordinates form an invertible minor, so two coordinates of the row $u^\top$ are determined regularly by the third. The other equations cut out a closed subscheme on that chart. The argument with rows gives the other projection. The algebraic bridge between the matrix rank $k_0 = \rk K_1(D_H)$ and the geometry of $H$ is the identity $30 - k_0 = \len(\mathcal{Z})$ whenever the common bilinear zero locus $\mathcal{Z} = \{u^\top X_j v = 0\} \subset \PP^2 \times \PP^2$ is finite: the corank of the $30\times 30$ Koszul map literally counts the scheme-theoretic number of rank-$1$ matrices inside $H$. To avoid assuming that the five equations form a regular sequence, we compute total degree zero of the bounded Koszul--{\v C}ech bicomplex for $\Lambda^j D_H \otimes \mathcal{O}(3-j, -1-j)$ over the standard three-chart affine covers of both $\PP^2$ factors in two orders:
 \begin{itemize}
-  \item Taking {\v C}ech cohomology first leaves only $j \in \{2,3\}$ in {\v C}ech degree $2$, with twists $(1,-3)$ and $(0,-4)$ (each $30$-dimensional), and induced differential equal to the transpose of $K_1(D_H)$ up to overall sign (after identifying dual bases via the five-dimensional volume pairing). Thus $H^0_{\mathrm{tot}}$ is its cokernel and has dimension $30 - k_0$.
+  \item Taking {\v C}ech cohomology first leaves only $j \in \{2,3\}$ in {\v C}ech degree $2$, with twists $(1,-3)$ and $(0,-4)$ (each $30$-dimensional), and the following differential. On a Laurent class with exponent $-2$ in position $b$ and $-1$ elsewhere in the second factor, only multiplication by $v_b$ survives. Thus the matrix coefficient from $b$ to $a$ in the $j$th summand is $(X_j)_{ab}$. Contraction on $\Lambda^3 D_H$ becomes wedge multiplication on $\Lambda^2 D_H^*$ via the volume pairing. With this convention the differential is $K_1(D_H)$ up to overall sign. Thus $H^0_{\mathrm{tot}}$ is its cokernel and has dimension $30 - k_0$.
   \item In the opposite order every Koszul homology sheaf is supported on $\mathcal Z$. When this scheme is finite, including when it is nonreduced, only {\v C}ech degree zero survives. In total degree zero the surviving sheaf is $\mathcal O_{\mathcal Z}(3,-1)$, whose space of sections has dimension $\len(\mathcal Z)$. Thus $30-k_0=\len(\mathcal Z)$, with no regular-sequence hypothesis required.
 \end{itemize}
 
@@ -1908,7 +1913,7 @@ and form
 \]
 The subspace being divided out is an ideal. The pairing $\lambda(ab)$ on $A'$
 is nondegenerate, and the images $U',V'$ are orthogonal.
-Both still contain $1$ and generate $A'$. Hence $e=1$ is
+Each image contains $1$ and generates $A'$ on its own. A one-dimensional image could generate only $K1$. Hence $e=1$ is
 impossible, and for $e>1$ each image has dimension at least two.
 Their dimensions sum to at most $e$, ruling out $e=2,3$.
 
@@ -2058,7 +2063,7 @@ the length calculation and the exclusion of length five.}
 \section{Why strict tests in distinct slots intersect}\label{sec:d0}
 %======================================================================
 
-We now use the line and plane bounds to compare two rank-one tests. A test with just three active labels determines a basis in a three-dimensional slice. The question is whether two such bases in different slots can use disjoint labels. At first glance it may seem premature to study pairs of strict tests before classifying the conductor triples $(d,e,z)$ of \cref{sec:setup}. Proving \cref{thm:D0} upfront is what keeps the entire proof modular and free of circularity: it uses nothing beyond the line and plane capacities of \cref{thm:cap7}, yet once we know any two strict tests in distinct slots must overlap, every triple of tests we construct later is forced to interact on shared labels instead of spawning a parallel branch of disjoint-support configurations.
+We now use the line and plane bounds to compare two rank-one tests. A test with just three active labels determines a basis in a three-dimensional slice. The question is whether two such bases in different slots can use disjoint labels. At first glance it may seem premature to study pairs of strict tests before classifying the conductor triples $(d,e,z)$ of \cref{sec:setup}. Proving \cref{thm:D0} upfront is what keeps the entire proof modular and free of circularity: it uses the trace identities, length minimality from \cref{prop:subformats-r21}, and the line and plane capacities of \cref{thm:cap7}, yet once we know any two strict tests in distinct slots must overlap, every triple of tests we construct later is forced to interact on shared labels instead of spawning a parallel branch of disjoint-support configurations.
 
 \begin{samepage}
 \begin{definition}[Strict $3$-Support Rank-$1$ Test]\label{def:strict-test}
@@ -2182,20 +2187,20 @@ Work throughout over the same algebraically closed field $K$,
 which is infinite. Choose $\xi\in X$ and $\lambda\in Y$ nonzero
 at every coordinate where the corresponding space has a nonzero
 evaluation. Such choices avoid a finite union of proper hyperplanes.
-Put $Z_x=\{i\in J:\xi_i=0\}$ and $Z_y=\{i\in J:\lambda_i=0\}$. By plane capacity $7$ (\cref{thm:cap7}(3)), $|Z_x|, |Z_y| \le 4$. (In this section we use local symbols $\mathcal{D}, \mathcal{M}, Z_{xy}, d_0$ to avoid collision with the conductors $D, M, Z, d$ of \cref{sec:setup}.) Put $Z_{xy} = Z_x \cap Z_y$ and $d_0 = |Z_{xy}| \in \{0,1,2,3,4\}$. Define the matching space
+Put $Z_x=\{i\in J:\xi_i=0\}$ and $Z_y=\{i\in J:\lambda_i=0\}$. Every label in $Z_x$ satisfies $U_iq=0$, as do the three labels in $I_B$. Exchange gives the other side. By plane capacity $7$ (\cref{thm:cap7}(3)), $|Z_x|, |Z_y| \le 4$. (In this section we use local symbols $\mathcal{D}, \mathcal{M}, Z_{xy}, d_0$ to avoid collision with the conductors $D, M, Z, d$ of \cref{sec:setup}.) Put $Z_{xy} = Z_x \cap Z_y$ and $d_0 = |Z_{xy}| \in \{0,1,2,3,4\}$. Define the matching space
 \[
   \mathcal{D} \;=\; \{(b,c) \in E \times G : \lambda b = \xi c\}, \qquad
   \mathcal{M} \;=\; \{(u,v) : \exists u',v',\; (X(u')+T(u),\, Y(v')+N(v)) \in \mathcal{D}\}.
 \]
 Write $m_1, m_2$ for the dimensions of the pure first and pure second parts of $\mathcal M$. Set $m=\dim\mathcal M=m_1+m_2+k$, $C=\dim\mathcal D-m$, $h=\dim\ker(\lambda\cdot|_E)$ and $g=\dim\ker(\xi\cdot|_G)$. Geometrically, $\mathcal{D}$ measures how often the two $5$-dimensional reading spaces $\lambda E$ and $\xi G$ collide inside the $6$-dimensional relation space $R$; by dimension counting alone, $\lambda E + \xi G \subseteq R$ forces $\dim\mathcal{D} \ge 10 - 6 = 4$ independent collisions. Away from $Z_x \cup Z_y$, a pair $(b,c) \in \mathcal{D}$ simply says that the two rational ratios $b/\xi$ and $c/\lambda$ agree---a ``match'' between left and right readings. Matches in $X \times Y$ only rescale the multipliers (accounting for $C$ dimensions), so $\mathcal{M}$ tracks the genuinely new matches involving the $T, N$ coordinates.
 
-The kernel of $\mathcal D\to\mathcal M$ is $\mathcal D\cap(X\times Y)$ and contains $(\xi,\lambda)$, so $C\ge1$. When $d_0\ge1$, multiplication by $\lambda$ on $X$ and by $\xi$ on $Y$ is injective by the short-support bound, giving $C\le2$. Now take any two matches $(b,c),(b',c')$ lifting $(u,v),(u',v')$. Because $\lambda b = \xi c$ and $\lambda b' = \xi c'$ make the $2\times 2$ matrix singular wherever $\xi$ or $\lambda$ is nonzero, their determinant word $bc'-b'c$ vanishes outside the tiny double-zero window $Z_{xy}$, whereas its output under $L$ is the alternating tensor $v'u-vu'$. Extending bases of the two pure subspaces of $\mathcal M$ by $k$ vectors (whose projections modulo the pure subspace on each side are independent), every independent pair of matches burns one label of $Z_{xy}$ via disjoint tensor basis positions, giving
+The kernel of $\mathcal D\to\mathcal M$ is $\mathcal D\cap(X\times Y)$ and contains $(\xi,\lambda)$, so $C\ge1$. When $d_0\ge1$, multiplication by $\lambda$ on $X$ and by $\xi$ on $Y$ is injective by the short-support bound, giving $C\le2$. Now take any two matches $(b,c),(b',c')$ lifting $(u,v),(u',v')$. Because $\lambda b = \xi c$ and $\lambda b' = \xi c'$ make the $2\times 2$ matrix singular wherever $\xi$ or $\lambda$ is nonzero, their determinant word $bc'-b'c$ vanishes outside the tiny double-zero window $Z_{xy}$, whereas its output under $L$ is the alternating tensor $v'u-vu'$. Extending bases of the two pure subspaces of $\mathcal M$ by $k$ vectors (whose projections modulo the pure subspace on each side are independent), we count only basis pairs of opposite pure types, a pure type with a paired vector, or two distinct paired vectors taken in one order. Two pure vectors on the same side give zero. The counted products have disjoint nonempty sets of tensor basis positions, giving
 \begin{equation}\label{eq:d0-alt}
   v'u - vu' \in W_{Z_{xy}} \qquad \Longrightarrow \qquad m_1 m_2 + (m_1+m_2)k + \binom{k}{2} \;\le\; d_0.
 \end{equation}
 The alternating products remain linearly independent in characteristic two as well, because the pure and extended vectors are independent on each side so $v'_s \otimes u'_r$ and $v'_r \otimes u'_s$ ($r < s$) occupy distinct basis entries of $S \otimes P^*$ with no division by $2$. For $d_0=0$ the bound $C\le3$ follows already from the nonzero image of $(\xi,0)$ under $(b,c)\mapsto\lambda b-\xi c$ on $X\times Y$.
 
-This yields exactly $35$ candidate cells $(d_0, \min(|Z_x|,|Z_y|), \max(|Z_x|,|Z_y|))$ and $17$ boundary profiles with $d_0 \in \{2,3\}$ and $\max(|Z_x|,|Z_y|) = 4$, cataloged in \cref{fig:d0-cells} and \cref{tab:d0-summary}. The difficulty of these $35$ cells is sharply asymmetric: at the extremes $d_0 = 0$ and $d_0 = 4$ the geometry breaks almost immediately (empty double-zero room on one end, simultaneous $5$-dimensional kernels inside $4$ labels on the other), and $d_0 = 1$ shatters via spectral ratio splitting; the genuine engine room is $d_0 \in \{2,3\}$ with at least one maximal zero set of size $4$, where $Z_{xy}$ is just wide enough to hold three alternating tensors and forces the $17$ boundary profiles to be eliminated by product-space arguments on $10$, $11$, or $12$ active coordinates. The four regimes below exhaust all $35$ cells (proved across \cref{sec:matching-detail}--\ref{sec:two-levels} and \cref{app:matching}):
+Up to exchange, the zero-set sizes give $35$ cells. The $17$ boundary tuples record different data: they count the possible dimensions when $d_0=2,3$ and one zero set has size four, without retaining the smaller zero-set size (\cref{fig:d0-cells,tab:d0-summary,app:d0-two}). For instance $(d_0,|Z_x|,|Z_y|)=(2,4,4)$ has only nine jointly active labels. After the ratio case, the two-double-zero proof works on $J\setminus Z_y$, of size eleven, which need not be jointly active. The twelve-coordinate calculation concerns $(3,3,3)$ outside the boundary table. The four regimes are as follows.
 
 \begin{enumerate}
   \item \emph{Zero double-zeros ($d_0 = 0$, $15$ cells).} Equation~\eqref{eq:d0-alt} forces $m = 1$, $C = 3$, $\dim \mathcal{D} = 4$, and a $4$-element support $I = Z_y$ splitting $R$ as a direct sum; the remaining $11$ terms outside $I$ share a single image plane $s W_i = 0$, violating plane capacity~$7$.
@@ -2206,7 +2211,7 @@ This yields exactly $35$ candidate cells $(d_0, \min(|Z_x|,|Z_y|), \max(|Z_x|,|Z
   In that group restriction to the common active coordinates has rank $\ell'=\ell$, and the dual image of the output projection contains a full row or column. At least eight outside factors of $W$ then lie in a plane, contradicting \cref{thm:cap7}(3).
 
 \item \emph{Four double-zeros ($d_0 = 4$, $1$ cell).} First, the \emph{$4$-omission kernel lemma} proves that $|Z_x| = 4$ and $d_0 \ge 2$ force $g = 1$ (and symmetrically $|Z_y| = 4$ forces $h = 1$). At $d_0 = 4$, both kernels hold simultaneously and demand $W_{Z_{xy}} \supseteq S c + v P^*$ of dimension $5$, impossible inside only $4$ labels.
-  \item \emph{Two or three double zeros ($9$ cells).} If both sets have size at most three then $h=g=0$. The ratio argument and the twelve-coordinate product calculation settle these cases. Otherwise exchange the two sides if needed so that $|Z_y|=4$ and $h=1$. There are $17$ possible dimension tuples, listed with their exclusion sections in \cref{app:d0-two}. The ratio argument removes four. The remaining cases depend on the size of the common active set and on the pure dimensions. In the last case the restriction of a relation to ten coordinates need not be supported there. We prove that the space of relations supported there has dimension four, which allows us to split it over the two levels.
+  \item \emph{Two or three double zeros ($9$ cells).} If both sets have size at most three, a nonzero multiplication kernel leads to a contradiction. With $h=g=0$ only the following cases need attention. The ratio argument and the twelve-coordinate product calculation settle these cases. Otherwise exchange the two sides if needed so that $|Z_y|=4$ and $h=1$. There are $17$ possible dimension tuples, listed with their exclusion sections in \cref{app:d0-two}. The ratio argument removes four. The remaining cases depend on the size of the common active set and on the pure dimensions. In the last case the restriction of a relation to ten coordinates need not be supported there. We prove that the space of relations supported there has dimension four, which allows us to split it over the two levels.
 \end{enumerate}
 
 \begin{figure}[tbp]
@@ -2289,7 +2294,7 @@ dimension five into $R$ of dimension six. Hence
 \]
 Because $|Z_x|, |Z_y| \le 4 \le 5$, the deletion bound immediately gives $h, g \le 1$ unconditionally (for every $d_0 \ge 0$). Both projections of $\mathcal M$ are nonzero: otherwise one component of
 a match ranges over a space of dimension at most two and the other contributes at
-most one more dimension by the deletion bound. Restricting matches to $c\in Y$
+most one more dimension by the deletion bound. For instance, if the first projection vanishes, the image of $\mathcal D$ in $E$ lies in $X$ and its kernel has dimension $g$, giving $\dim\mathcal D\le2+g\le3$. Restricting matches to $c\in Y$
 gives a space of dimension $m_1+C$ whose projection to $Y$ has kernel of
 dimension $h$. For $d_0\ge1$, a nonzero
 $X$-word supported on $Z_y$ would have at most three nonzero coordinates (contradicting the short-support bound),
@@ -2302,7 +2307,7 @@ These bounds explain how equality in a dimension count can determine
 which relations are present on the original labels.
 
 \paragraph{\textbf{The case $Z=\varnothing$.}}
-When $Z=\varnothing$, there is no double-zero room at all for alternating tensors. Any pair $(u,v)\in\mathcal M$ with both entries nonzero forces every other pair in $\mathcal M$ to be proportional to it via $v'u = vu'$, pinning $m=1$. Since $\xi\lambda\ne0$ already gives $C = 4 - \dim(\lambda X + \xi Y) \le 3$, the lower bound $m + C \ge 4$ forces equality everywhere: $m=1$, $C=3$, and $\dim\mathcal D=4$. Multiplication by $\lambda$ therefore drops the rank of $X$ by one, producing a nonzero word $x_0\in X$ supported entirely on the four available labels $I=Z_y$.
+When $Z=\varnothing$, there is no double-zero room at all for alternating tensors. Any pair $(u,v)\in\mathcal M$ with both entries nonzero forces every other pair in $\mathcal M$ to be proportional to it via $v'u = vu'$, pinning $m=1$. Since $\xi\lambda\ne0$ already gives $C = 4 - \dim(\lambda X + \xi Y) \le 3$, the lower bound $m + C \ge 4$ forces equality everywhere: $m=1$, $C=3$, and $\dim\mathcal D=4$. Multiplication by $\lambda$ therefore drops the rank of $X$ by one, producing a nonzero word $x_0\in X$ supported entirely on the four available labels $I=Z_y$. The same argument forces $|Z_x|=4$ as well, so all smaller cells are already excluded.
 
 On $I$, the space $V_I$ contains $qS^*$ and lies in
 $\ker r\otimes S^*$. Since it is spanned by four matrices,
@@ -2413,8 +2418,8 @@ Let $j_D$ be the rank of $B\mapsto Bt$ on these classes. Then
  3(\ell_D-j_D)\le4-d_0+r_D .
 \]
 For the first inequality, use input $tu$ and vary $u$, leaving
-$Z_x$ and $D$. For the second, $Bt=0$ gives $B=br$. Varying the
-input and reducing modulo $zP^*$ leaves $Z_x\setminus Z$ and $D$,
+$Z_x$ and $D$. For the second, $Bq=Bt=0$ implies $B=br$. Set $A=pu$, so $BA=bu$ since $rp=1$. The $I_B$ terms lie in $zP^*$, the $I_A$ terms vanish since $Bq=0$, and $rV_i=0$ on $Z$. Varying the
+row $u$ and reducing modulo $zP^*$ leaves $Z_x\setminus Z$ and $D$,
 with the columns $b$ taken modulo $Kz$.
 
 Rank three would require $j_D\le2$ and $6\le5$. At rank two,
@@ -2424,7 +2429,7 @@ of $Z_x\cup D$ in one column plane with $|Z_x\cup D| \ge 4+4 = 8$ labels,
 contradicting \cref{thm:cap7}(3).
 At rank one with $\ell_D>0$, all outputs on $D$ are nonzero (\cref{prop:subformats-r21}(3))
 and proportional, so choose two labels with $W_j = \mu W_i$ ($\mu \ne 0$) and absorb
-$\mu$ into $V_j$ (leaving $U_j q = p_D = U_i q$ unchanged) to get $W_i=W_j$.
+$\mu$ into $V_j$ by scaling $V_j$ by $\mu$ and $W_j$ by $\mu^{-1}$ (leaving $U_j q = p_D = U_i q$ unchanged) to get $W_i=W_j$.
 Replace $U_i$ by $U_i-U_j$ and $V_j$ by $V_j+V_i$. The two summands retain their sum
 $U_i\otimes V_i\otimes W_i + U_j\otimes V_j\otimes W_j$, but now
 an eighth $U$ annihilates $q$ alongside $I_B\cup Z_x$. The length bound (\cref{prop:subformats-r21}(2),
@@ -2566,7 +2571,7 @@ Write their common space as $\langle1,x\rangle$. Change $\xi$ to
 an independent full-support word $\xi'$ while keeping $\lambda$ fixed;
 because $C=2$ holds for every full-support pair, we still have $X/\xi' = Y/\lambda = X/\xi$,
 so the space is preserved by multiplication by the ratio $\xi/\xi'$,
-a nonconstant affine function of $x$. Hence $x^2\in\langle1,x\rangle$ and $x$ has exactly two values.
+which belongs to $X/\xi'$ and is nonconstant by injectivity on $X$ after restriction. It is therefore affine in $x$ with nonzero slope. Hence $x^2\in\langle1,x\rangle$ and $x$ has exactly two values.
 Let $\nu$ be the normalized reading at $j$ of the $X$-word
 representing $x$, and $\theta$ the analogous $Y$ reading at $i$
 when present. The word corresponding to $x-\nu$ in $X$ is supported
@@ -2709,7 +2714,7 @@ $t_1,n$ respectively, using lifts nonzero at $i,j$. Then
  \qquad t_1,n\in\Kcal .
 \]
 For example, the $Y$-word for $x-\theta$ vanishes at $i$, so its
-product with the lift of $t_1$ is supported on $\Omega$.
+product with the lift of $t_1$ is supported on $\Omega$. For $xb$, multiply the $X$-lift of $x$ by the $G$-lift of $b$ vanishing at $j$. For $(x-\nu)n$, use the $X$-lift vanishing at $j$ and the $G$-lift of $n$. Both products are in $XG\subseteq R$ and vanish on $Z_x\cup\{j\}$.
 The lifts of $t_1,n$ as relations, obtained by multiplying by
 $\lambda,\xi$, hit different coordinates $i,j$. They are independent
 modulo $\Rcal$, since the difference between two relation lifts
@@ -2779,7 +2784,7 @@ on $D$ by their nonzero constant factors puts both $t_1,n$ in
 the span of $1,b,r_*$ there. This is the last contradiction.
 
 \begin{proof}[Completion of the proof of \cref{thm:D0}]
-Combining the zero-, one-, and four-double-zero exclusions in \cref{sec:matching-detail} and \cref{app:d0-one} with the ratio, twelve-, eleven-, ten-coordinate, and two-level exclusions across \cref{sec:matching-detail}--\ref{sec:two-levels} and \cref{app:d0-two}--\ref{app:d0-change} exhausts all $35$ zero-set cells and all $17$ boundary tuples, contradicting $I_A \cap I_B = \emptyset$.
+Combining the zero-, one-, and four-double-zero exclusions in \cref{sec:matching-detail,sec:four-omissions,app:d0-one} and the five-dimensional count for $d_0=4$ above with the ratio, twelve-, eleven-, ten-coordinate, and two-level exclusions across \cref{sec:matching-detail}--\ref{sec:two-levels} and \cref{app:d0-two}--\ref{app:d0-change} exhausts all $35$ zero-set cells and all $17$ boundary tuples, contradicting $I_A \cap I_B = \emptyset$.
 \end{proof}
 
 
@@ -2897,7 +2902,7 @@ Regard $Q_i(T)=V_iTv_i$ as a linear map from $\Hom(P,S)$ to $Q$. The two contrac
 \begin{equation}\label{eq:census-budget}
                      9+2e+\rho\le21.
 \end{equation}
-This single inequality explains why length $21$ sits on a razor's edge while Laderman's length $23$ escapes. Because the trace maps and the maps vanishing on $L$ overlap in $e$ dimensions, each extra dimension of $MD$ consumes \emph{two} degrees of freedom in~\eqref{eq:census-budget} (\cref{fig:operator-budget}). At $r = 21$ and $e = 6$, the projected budget $\rho$ drops to zero, collapsing every sandwich operator into a single line; at $r = 23$, two degrees of freedom survive ($\rho \le 2$) and the census never closes. Similarly, growth by one ($e = d + 1$) is the exact threshold where $D$ fails to stabilize under $M$ and forces a $2$-dimensional product word---which the $7$-label plane geometry rules out in \cref{sec:split-detail}.
+This single inequality explains why length $21$ sits on a razor's edge while Laderman's length $23$ escapes. Because the trace maps and the maps vanishing on $L$ overlap in $e$ dimensions, each extra dimension of $MD$ consumes \emph{two} degrees of freedom in~\eqref{eq:census-budget} (\cref{fig:operator-budget}). At $r = 21$ and $e = 6$, the projected budget $\rho$ drops to zero, forcing the image of each restriction $Q_i|_L$ into $\langle\eta\rangle$; at $r = 23$, two degrees of freedom survive ($\rho \le 2$) and the census never closes. Similarly, growth by one ($e = d + 1$) is the exact threshold where $D$ fails to stabilize under $M$ and forces a $2$-dimensional product word---which the $7$-label plane geometry rules out in \cref{sec:split-detail}.
 
 \begin{figure}[tbp]
 \centering
@@ -3037,7 +3042,7 @@ Suppose that $Z'\subseteq Z$ has dimension two, and put $F_\eta=\operatorname{an
 In a basis $b_0,b_1$ of $Z'$, a nonzero relation for $\mu$ reads
 $m_0b_1=m_1b_0$, where here $m_j=m(a_j)$ and juxtaposition denotes entrywise product. The two multiplier words are independent by the support test. A second relation gives a quadratic determinant $m_0m'_1-m_1m'_0$ vanishing on $\supp b_0$. The quadratic evaluation bound makes this a polynomial identity. Comparing coefficients in coordinates beginning with $m_0,m_1$ shows that the second relation is proportional to the first. Thus $\rk\mu\ge5$.
 
-Let $\Psi(v\otimes s\otimes b)=\gamma(vs)b$. Multiplying a relation by each $m(a)$ and using $CB$ gives $\ker\Psi\subseteq P\otimes\ker\phi$. On the other hand $\Gamma Z'\perp M^2$, since $MZ'\subseteq B_\eta$ and $MB_\eta\perp\Gamma$. With $J=\supp Z'$ we obtain
+Let $\Psi(v\otimes s\otimes b)=\gamma(vs)b$. Multiplying a relation by each $m(a)$ and using $CB$ gives $\sum_j v_j s_j B_{b_j}(a)=0$ for every $a$, hence $\ker\Psi\subseteq\ker(1_P\otimes\phi)=P\otimes\ker\phi$. On the other hand $\Gamma Z'\perp M^2$, since $MZ'\subseteq B_\eta$ and $MB_\eta\perp\Gamma$. With $J=\supp Z'$ we obtain
 \begin{equation}\label{eq:census-phi}
  3\rk\phi+\dim\Psi(P\otimes\ker\phi)
        =\dim(\Gamma Z')\le |J|-6\le15.
@@ -3051,9 +3056,9 @@ Since $B\eta$ is arbitrary, both rows vanish. We conclude that $\rk\phi<\rk\mu$.
 \paragraph{\textbf{From a five-dimensional kernel to a plane.}}
 In the two exterior indices of $\mu$, the four blocks are three-by-three matrices. Transposing the individual blocks gives $\phi$. These blocks must be independent. A rank-two relation among them can be reduced by exterior basis changes to equality of the off-diagonal blocks. Blockwise transpose then agrees with full transpose. A rank-one relation can be reduced to a zero lower-left block. The upper-left block is then invertible by the support test, and both ranks equal three plus the rank of the lower-right block. Both alternatives contradict strict inequality.
 
-Let $\mathcal K_0\subset P^*\otimes S^*$ be the common annihilator of the four blocks, of dimension five. Its members $\sigma:P\to S^*$ have images spanning $S^*$. Otherwise those images would span a plane $U$. On $P^*\otimes U$ the map $a\otimes s\mapsto (b\mapsto sB_b(a))$ would have rank one, so $sB_b(a)=A(a,s)L_0(b)$ there. Projecting $\mu$ to $U^*\otimes F_\eta$ loses at most two dimensions, so $\rk A\cdot\rk L_0\ge3$. Both ranks must be two. Then $\phi(U\otimes Z')$ has dimension four and vanishes at a nonzero $a$ in the left kernel of $A$. The two values $B_b(a)$ for a basis of $Z'$ span $U^\perp\otimes F_\eta$, by injectivity in $b$. A row outside $U$ therefore contributes two further independent dimensions to $\phi$, contrary to~\eqref{eq:census-phi}.
+Let $\mathcal K_0\subset P^*\otimes S^*$ be the common annihilator of the four blocks, of dimension five. Its members $\sigma:P\to S^*$ have images spanning $S^*$. Otherwise those images would span a plane $U$. On $P^*\otimes U$ the map $a\otimes s\mapsto (b\mapsto sB_b(a))$ would have rank one, so $sB_b(a)=A(a,s)L_0(b)$ there. Projecting $\mu$ to $U^*\otimes F_\eta$ loses at most two dimensions, and has matrix $A\otimes L_0$ up to factor order: on $a\otimes b$ its value is $A(a,\cdot)\otimes L_0(b)$. Thus $\rk A\cdot\rk L_0\ge3$. Both ranks must be two. Then $\phi(U\otimes Z')$ has dimension four and vanishes at a nonzero $a$ in the left kernel of $A$. The two values $B_b(a)$ for a basis of $Z'$ span $U^\perp\otimes F_\eta$, by injectivity in $b$. A row outside $U$ therefore contributes two further independent dimensions to $\phi$, contrary to~\eqref{eq:census-phi}.
 
-Define $\Theta(v\otimes a\otimes s)=\gamma(vs)m(a)$ and $\Xi(v\otimes\sigma)=\sigma(v)$. Multiplication by $b\in Z'$ and the $CB$ identity imply $\ker\Theta\subseteq P\otimes\mathcal K_0$. Pairing with $\beta(B)$ gives $\ker\Theta\subseteq\ker\Xi$. The rank of $\Theta$ is at most $15$, since its image annihilates $B_\eta$. Hence
+Define $\Theta(v\otimes a\otimes s)=\gamma(vs)m(a)$ and $\Xi(v\otimes\sigma)=\sigma(v)$. Multiplication by $b\in Z'$ and the $CB$ identity imply $\ker\Theta\subseteq P\otimes\mathcal K_0$. Pairing with $\beta(B)$ gives $\sum_j a_j(v_j)s_j B\eta=0$ on a relation. As $B\eta$ ranges over $S$, this gives $\ker\Theta\subseteq\ker\Xi$. The rank of $\Theta$ is at most $15$, since its image annihilates $B_\eta$. Hence
 \[
   \dim\Theta(P\otimes\mathcal K_0)
     =15-(27-\dim M\Gamma)\le3.
@@ -3311,7 +3316,7 @@ The exterior terms vanish and
  (CZ)a_h=\sum_{i\in I}\gamma_i(C)(a_hV_iZ)U_i .
 \]
 Repeat with $(CZ)s$ and $z_s$ in place of $C$ and $Z$. The left
-side is unchanged and the new test is supported on $I$. Subtracting
+side is unchanged since $((CZ)s)z_s=CZ$ and the new test is supported on $I$. Subtracting
 gives a $U$-relation, zero at every $i\in I_0$. Taking $C=pf$
 for arbitrary $f$ yields
 \[
@@ -3411,7 +3416,7 @@ Both coordinates of the observed column of a mixed label are nonzero. Hence $f,g
        X=\sum_i\lambda_i t_i V_i,\quad
        Y=\sum_i\lambda_i t_i^{-1} V_i .
 \]
-The sums are nonzero by pairwise tensor independence. Each axis therefore needs at least two additional pure labels. There are either two or three mixed labels.
+The sums are nonzero by pairwise tensor independence. Each axis therefore needs at least two additional pure labels. There are either two or three mixed labels. A single mixed label cannot support a nontrivial relation among nonzero $V_i$. The possibilities (pure first, pure second, mixed) are $(2,2,3),(2,3,2),(3,2,2)$. Every change of basis among mixed tensor pairs is accompanied by the inverse transpose on their $W$ coefficients.
 
 With three mixed labels, equality in the two rank-three slices puts $X$ in $Qs_1$ and $Y$ in $Qs_2$. These are independent. The $t_i$ are distinct: on two distinct nonzero values the reciprocal is an affine function, which would make $X,Y$ dependent using $\sum\lambda_iV_i=0$. The two weighted sums, together with any one mixed term, form a basis of the three mixed tensors, since the two-by-two weight matrix on the other two terms is invertible. In the two-dimensional span of the mixed $V_i$, the chosen extra term has both components nonzero along $X,Y$. Indeed, eliminating that term by the unique relation leaves the coefficients of $X$ proportional termwise to $\lambda_i(t_i-t_k)$ and those of $Y$ to $\lambda_i(t_i^{-1}-t_k^{-1})$, where $k$ is the extra index. Neither pair is proportional to the relation. This gives~\eqref{eq:local-3mixed}.
 
@@ -3539,7 +3544,7 @@ Because $1 \in M$ and $E_I = MD_I$, we have $\supp D_I = \supp E_I = I$. Choose 
 Note finally that if $b \in D$ is a $2$-dimensional product word defined over $K(\eta)$, the two support classes in the split above are determined by proportionality of the columns $U_i\eta$ (vanishing of $2\times 2$ minors over $K(\eta)$); hence restricting $b$ to each class produces two independent point-words already defined over $K(\eta)$ (cf.\ the opening paragraph of \cref{sec:pencil-detail}).
 
 \begin{proof}[Completion of the proof of \cref{thm:GA}]
-The inequalities $d+z\ge 3$ and $d\le e$ from \cref{sec:setup}, the bounds $e\le 5$, $e=5\Rightarrow z=0$, and $z\le 1$ from \cref{sec:ga-detail}, and the local $7$-label exclusion, $2$-dimensional splitting, and growth-one elimination above establish Parts~(1)--(3) and leave precisely the eight triples in~\eqref{eq:S8}.
+The inequalities $d+z\ge 3$ and $d\le e$ by multiplication by a full-support word in $M$, the bounds $e\le 5$, $e=5\Rightarrow z=0$, and $z\le 1$ from \cref{sec:ga-detail}, and the local $7$-label exclusion, $2$-dimensional splitting, and growth-one elimination above establish Parts~(1)--(3) and leave precisely the eight triples in~\eqref{eq:S8}.
 \end{proof}
 
 \paragraph{\textbf{Reading the remaining eight possibilities.}}
@@ -3612,7 +3617,7 @@ the argument for $e=6$ in the census applies verbatim, requiring
 three independent scalar readings where at most one is possible.
 Hence $\rho\ge1$. A dependence among the $Q_i$ is unique up to
 scale if it exists, and then the projected span is generated by
-a map of rank two.
+a map of rank two. Indeed the relation dimension is $21-(19+\rho)=2-\rho$. When it is one, the generating map from the four-dimensional $L$ to $Q_F/F\eta$ cannot have a kernel of dimension three.
 
 \paragraph{\textbf{When $L$ is constant.}}
 We show that in this case $\rho=2$. First the restrictions $F_i|_L$
@@ -4023,7 +4028,7 @@ gives $o\le7$ and $b\le3$, whereas $o\le b+3$. Indeed all $V_i$ together span ni
 dimensions, so we can add $4-b$ further actual labels,
 increasing the dimension by one at each step.
 Then \cref{thm:cap4} gives $o+(4-b)\le7$.
-Consequently
+Consequently $a=1$. The row version of line capacity gives $o\le4$ because $U_i=\nu_2(z_i)r_i$ and the $r_i$ on $O$ are proportional. Also $1\le b\le o-2$, so
 \[
         a=1,\qquad 3\le o\le4,\qquad r_i=f_i r\quad(i\in O).
 \]
@@ -4154,7 +4159,7 @@ When $W'$ has codimension one, the maps $D_1,D_2$ from $W'$ to $\mathcal V/W'$ a
 
 A nontrivial linear combination of $D_1,D_2$ thus preserves $W'$, also when $W'=\mathcal V$. Split by its eigenvalues. On every resulting support a nonzero multiplier vanishes. Each block together with its two images still lies on that support inside $\mathcal V$, so it meets $B_\eta$ trivially by the support test. Its enlarged dimension is therefore at most two. Because the enlarged blocks are disjointly supported, at most one block gains a dimension and it had dimension at most one originally. Drop this block and split the others under both diagonal maps. We obtain a subspace $P_0\subset\mathcal V$ of dimension at least six which is the direct sum of its restrictions to the direction classes of $U_i\eta$.
 
-Let $B_0=\beta^{-1}(P_0\cap B_\eta)$, of dimension at least four over the auxiliary field. The space $C_*$ of constant matrices $V$ satisfying $\tr(VB)=0$ for every $B\in B_0$ has dimension at most three over $K$. Indeed, a four-dimensional constant subspace $H$ of $C_*$ would, after scalar extension, meet $\eta S^*$ in dimension at least two, since both lie in the at most five-dimensional $B_0^\perp$. Thus the five-dimensional constant space $H^\perp$ would send $\eta$ into a single line. Two constant matrices with proportional generic values are proportional if one has rank at least two: evaluate the wedge identity on two vectors with independent images, on their sum and on translates by vectors in the kernel. If every nonzero matrix has rank one, their images must share a constant line, allowing at most three dimensions. Neither permits five.
+Let $B_0=\beta^{-1}(P_0\cap B_\eta)$, of dimension at least $6+6-8=4$ over the auxiliary field. The space $C_*$ of constant matrices $V$ satisfying $\tr(VB)=0$ for every $B\in B_0$ has dimension at most three over $K$. Indeed, a four-dimensional constant subspace $H$ of $C_*$ would, after scalar extension, meet $\eta S^*$ in dimension at least two, since both lie in the at most five-dimensional $B_0^\perp$. Thus the five-dimensional constant space $H^\perp$ would send $\eta$ into a single line. Two constant matrices with proportional generic values are proportional if one has rank at least two: evaluate the wedge identity on two vectors with independent images, on their sum and on translates by vectors in the kernel. If every nonzero matrix has rank one, their images must share a constant line, allowing at most three dimensions. Neither permits five.
 
 Reorder the original coefficients to obtain the identity on $\Hom(S,Q)\otimes P$:
 \[
@@ -4193,7 +4198,7 @@ Indeed the displayed space has dimension four, since a symmetric matrix can take
 
 \paragraph{\textbf{Obtaining precisely three labels.}}
 For $b\in D$, the form $w^\top C_b(u)Jv$ is symmetric in all three inputs, by reciprocity and symmetry of $C_b(u)J$. Taking $v=a$ gives
-$C_b(u)x=c_b(y^\top u)y$ with $c_b$ linear in $b$. The functional $b\mapsto c_b$ is nonzero, since the symmetric matrices killing $a$ have dimension three, less than $\dim\mathcal E$. Take $b_*$ spanning its kernel. Symmetry gives $C_{b_*}(a)=0$. Thus $1\le\dim Mb_*\le2$. In dimension two the splitting result above, applied over an algebraic closure which preserves $d$ and $e$, gives two independent point-words forming a basis of $D$, which would force $e\le2$. Hence $b_*$ is a point-word.
+$C_b(u)x=c_b(y^\top u)y$ with $c_b$ linear in $b$. The functional $b\mapsto c_b$ is nonzero, since otherwise every $C_b(u)J$ would kill $a$. These matrices span $\mathcal E J$ of dimension four, whereas symmetric matrices killing $a$ form a three-dimensional space. Take $b_*$ spanning its kernel. Symmetry gives $C_{b_*}(a)=0$. Thus $1\le\dim Mb_*\le2$. In dimension two the splitting result above, applied over an algebraic closure which preserves $d$ and $e$, gives two independent point-words forming a basis of $D$, which would force $e\le2$. Hence $b_*$ is a point-word.
 
 For each $i\in\supp b_*$, $a^\top v_i=0$ and so the band isomorphism gives $V_i(Lv_i)\subseteq\langle\eta\rangle$. The annihilator of $Lv_i$ consists of the rows $n$ with $v_i n\in\mathcal E$, precisely the line generated by $v_i^\top J^{-1}$. Thus $Lv_i$ is a plane. It follows that $V_i$ is singular, and its constant proper image misses $\eta$, forcing $V_i(Lv_i)=0$. All active $v_i$ have one direction $p$, and the $Q_i$ on the support belong to the three-dimensional space of maps
 \[
@@ -4491,7 +4496,7 @@ For a class $C=e_1\ell_1+e_2\ell_2$ contributing to $l_h$,
        Q\ell_1\subseteq Qs_1+B_h,\qquad
        Q\ell_2\subseteq Qs_2+KD+B_h .
 \]
-Each row modulo $Ks_j$ contributes at most one dimension by $6>4+1$.
+Each row modulo $Ks_j$ contributes at most one dimension since two independent classes would require six dimensions in the quotient, while $B_h$ and the possible error $KD$ supply at most $4+1$.
 Thus $l_h\le2$. Equality $r_h=R-6$ would put all exterior $V_i$
 outside $h$ in one plane, requiring $|h|\ge7$ although
 $r_h+l_h+10-R\le6$. Hence $r_h\le R-7$.
@@ -4662,7 +4667,7 @@ ${(\Delta c)}_1=w_E(e_1m)$, $\bar m=J_0\bar\ell$. Thus
        =[BA_y\Delta c]=[D_y(J_0\bar\ell)].
 \end{equation}
 In row $i$, the two differences $m_j-m_i,m_k-m_i$ identify the
-quotient with $K^2$. Let $H$ act rowwise by $J_0$ in these bases.
+quotient with $K^2$. Use column coordinates for these two differences. Let $H$ act rowwise by $J_0$ in these bases.
 Taking $y$ along coordinate axes shows that the $D_y(\bar\ell)$
 span $\mathcal X$, so $\mathcal H=[H]$.
 
@@ -4679,7 +4684,7 @@ The three edge slopes are distinct, since equality on two edges would
 make $y^1-\tau y^0$ proportional to $y_*$, contrary to the values of
 $a,d$ on these columns.
 
-Row $i$ of~\eqref{eq:s2-rankone} ignores $\ell_i$. If all rows were nonzero,
+Here $L_y$ acts on the full $\ell$, whereas $D_y$ uses its class. Row $i$ of~\eqref{eq:s2-rankone} ignores $\ell_i$. If all rows were nonzero,
 rank one would require a common nonzero functional ignoring every
 coordinate. For a zero row $i$, the matrix of $J_0$ based at $i$
 must be $\diag(\tau_{ij},\tau_{ik})$. Changing base to $j$ gives
@@ -4849,7 +4854,7 @@ Once \cref{prop:local-descent} descends the four projective directions and $\mat
   J = I,\qquad x = y = a = e_0,\qquad p_W = e_1,\qquad s_W = e_1^\top,\qquad
   \mathcal{E} = F E_{00} \oplus \operatorname{Sym}_2(F),
 \]
-where the symmetric $2\times 2$ block sits in the last two coordinates (\cref{fig:symmetric-block}) and $F = K(t)$ uses the generic column $t$ of the active orientation. Geometrically, quotienting out $\mathcal{E}^\perp$ and the generic line $Ft$ compresses all $21$ sandwich operators onto a single $4$-dimensional space of $2\times 2$ blocks $X_i$, while the complementary blocks $Y_i = \Phi(X_i)$ act as a linear shadow of rank $\rho \in \{3,4\}$. When $\rho = 3$ and $\ker_K h \ne 0$, the shadow map $\Phi$ has only a $1$-dimensional kernel to spare, yet two fixed direction groups hand us two independent kernel vectors---breaking a single orientation on the spot. Only when $\Phi$ is invertible ($\rho = 4$) is there no local kernel to exploit; instead, invertibility isolates two doubly pure labels and transports them into $(W,U,V)$, where one of them kills a primed $Y'_p$ while keeping $X'_p \ne 0$, dropping the rank to $\rho' = 3$ and triggering the local contradiction.
+where the symmetric $2\times 2$ block sits in the last two coordinates (\cref{fig:symmetric-block}) and $F = K(t)$ uses the generic column $t$ of the active orientation. Geometrically, restricting the domain to $\mathcal{E}^\perp$ and reducing the codomain modulo the generic line $Ft$ compresses all $21$ sandwich operators onto a single $4$-dimensional space of $2\times 2$ blocks $X_i$, while the complementary blocks $Y_i = \Phi(X_i)$ act as a linear shadow of rank $\rho \in \{3,4\}$. When $\rho = 3$ and $\ker_K h \ne 0$, the shadow map $\Phi$ has only a $1$-dimensional kernel to spare, yet two fixed direction groups hand us two independent kernel vectors---breaking a single orientation on the spot. Only when $\Phi$ is invertible ($\rho = 4$) is there no local kernel to exploit; instead, invertibility isolates two doubly pure labels and transports them into $(W,U,V)$, where one of them kills a primed $Y'_p$ while keeping $X'_p \ne 0$, dropping the rank to $\rho' = 3$ and triggering the local contradiction.
 
 \begin{figure}[tbp]
 \centering
@@ -4918,7 +4923,7 @@ where the symmetric $2\times 2$ block sits in the last two coordinates (\cref{fi
 \label{fig:symmetric-block}
 \end{figure}
 
-In this gauge, projecting the $21$ independent sandwich operators $Q_i(T) = V_i T U_i t$ onto $\mathcal{E}^\perp$ modulo $Ft$ leaves a $4$-dimensional space parametrized linearly by the $2\times 2$ blocks $X_i = (r_i t)\pi M_i$ (\cref{term:projection}). The complementary blocks $Y_i = (\pi v_i)m_i^\top$ are therefore fixed linear functions $Y_i = \Phi(X_i)$ of rank $\rho = \rk \Phi \in \{3,4\}$ (\cref{fig:rank-three}), while the two-column relation space $K_{12}$ has dimension $2$ or $3$ (and $\dim K_{12} = 2$ whenever $\rho = 4$). Together with the constant-kernel dichotomy $\dim_K \ker_K h \in \{0,1\}$, three exhaustive branches close the contradiction in \cref{app:terminal}:
+In this gauge, restricting the $21$ independent sandwich operators $Q_i(T) = V_i T U_i t$ to $\mathcal{E}^\perp$ and reducing their values modulo $Ft$ leaves a $4$-dimensional space parametrized linearly by the $2\times 2$ blocks $X_i = (r_i t)\pi M_i$ (\cref{term:projection}). The complementary blocks $Y_i = (\pi v_i)m_i^\top$ are therefore fixed linear functions $Y_i = \Phi(X_i)$ of rank $\rho = \rk \Phi \in \{3,4\}$ (\cref{fig:rank-three}), while the two-column relation space $K_{12}$ has dimension $2$ or $3$ (and $\dim K_{12} = 2$ whenever $\rho = 4$). Together with the constant-kernel dichotomy $\dim_K \ker_K h \in \{0,1\}$, three exhaustive branches close the contradiction in \cref{app:terminal}:
 \begin{enumerate}
   \item \emph{Zero constant kernel ($\ker_K h = 0$, \cref{term:cyclic}--\ref{term:three}).} Cross-product lifting isolates $1 \le |\mathcal{P}| \le 2$ pure labels with $L_i = 0$ (\cref{term:support}). A cyclic-vector pencil constrains the constant matrices, after which two-label rank bounds (\cref{term:nine,term:pairbound}) rule out $\dim K_{12} = 2$ and a quadratic factorization rules out $\dim K_{12} = 3$.
   \item \emph{Nonzero constant kernel and rank three ($\ker_K h = Kw$, $\rho = 3$, \cref{term:nonzero}).} Because $\dim \ker \Phi = 4 - \rho = 1$, there is room for at most one independent matrix in $\ker \Phi$; an explicit $z^2$-determinant calculation produces two linearly independent elements in $\ker \Phi$, a contradiction.
@@ -5139,9 +5144,9 @@ Internal scaling normalizations preserve the label set $P$ (\texttt{NPivot.raw\_
 Across all core modules of \texttt{Root33} and \texttt{Ext}:
 \begin{itemize}
   \item \texttt{autoImplicit = false} is enforced;
-  \item static scanning confirms no occurrences of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{extern};
+  \item static review of the code, excluding comments, found no uses of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{extern};
   \item \texttt{\#print axioms} on \texttt{noExact21}, \texttt{bilinearLengthAtLeast22}, and \texttt{rank333\_in\_22\_23} returns only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]};
-  \item static review of \texttt{Ext} checked all three local typeclass instances (\nolinkurl{EightPlaneExteriorGrouping.instFintype}, \nolinkurl{EightPlaneRegularExtData.instFintype}, and an isolated \nolinkurl{Rank333.CommRing} \texttt{Int}), confirming none shadows global Mathlib instances, and verified that the twelve local \nolinkurl{backward.isDefEq.respectTransparency}~\texttt{false} options affect elaboration only without altering kernel checking.
+  \item the \texttt{Ext} sources contain three project-defined instance registrations (\nolinkurl{EightPlaneExteriorGrouping.instFintype}, \nolinkurl{EightPlaneRegularExtData.instFintype}, and an instance of the project's own \nolinkurl{Rank333.CommRing} for \texttt{Int}). The option \nolinkurl{backward.isDefEq.respectTransparency} is set to \texttt{false} at twelve locations. It affects elaboration and leaves kernel checking unchanged.
 \end{itemize}
 Fresh external kernel replay is performed via \texttt{lake env leanchecker --fresh -v} on both \texttt{R21.Final} and \texttt{Unified}. The import closures of \texttt{R21.Final} and \texttt{Unified} are limited to the length-$21$ exclusion and the length-$23$ upper bound.
 
@@ -5853,7 +5858,7 @@ We keep all labels fixed. \Cref{fig:appB-tree} summarizes the complete case tree
   \node[card, text width=2.75cm, minimum height=14mm] (d1) at (-2.75, -1.85)
     {\textbf{$d_0=1$ ($10$ cells)}\\$4$ extremal types\\$8$ in plane $\bot$\\(\cref{app:d0-one})};
   \node[card warn, text width=4.65cm, minimum height=14mm] (d23) at (1.55, -1.85)
-    {\textbf{$d_0\in\{2,3\}$ ($9$ cells)}\\$h=g=0\Rightarrow 12$ coords.\ (\cref{app:d0-twelve})\\$|Z_y|=4\Rightarrow h=1$ ($17$ boundary tuples)};
+    {\textbf{$d_0\in\{2,3\}$ ($9$ cells)}\\$(3,3,3)$\ (\cref{app:d0-twelve})\\$|Z_y|=4\Rightarrow h=1$ ($17$ boundary tuples)};
   \node[card, text width=2.65cm, minimum height=14mm] (d4) at (5.85, -1.85)
     {\textbf{$d_0=4$ ($1$ cell)}\\$h=g=1$\\$5$ dims in $4$ labels $\bot$\\(\cref{sec:d0})};
 
@@ -5867,7 +5872,7 @@ We keep all labels fixed. \Cref{fig:appB-tree} summarizes the complete case tree
   \node[card data, text width=2.85cm, minimum height=13mm] (b4) at (3.70, -3.90)
     {\textbf{$10$ coords., $C=1$ ($3$)}\\$111$ (\cref{app:d0-ten})\\$210,120$ (\cref{app:d0-change})};
   \node[card result, text width=2.65cm, minimum height=13mm] (b5) at (6.75, -3.90)
-    {\textbf{All pairs $C=2$ ($2$)}\\$\dim\Rcal=4$, $2$ levels\\(\cref{sec:two-levels})};
+    {\textbf{All pairs $C=2$ ($2$)}\\Two levels\\(\cref{sec:two-levels})};
 
   \draw[flow, rounded corners=2mm] (root.south) -- (0,-0.80) -| (d0.north);
   \draw[flow, rounded corners=2mm] (root.south) -- (0,-0.80) -| (d1.north);
@@ -5881,7 +5886,7 @@ We keep all labels fixed. \Cref{fig:appB-tree} summarizes the complete case tree
   \draw[flow, rounded corners=2mm] (d23.south) -- (1.55,-2.90) -| (b5.north);
 \end{tikzpicture}%
 }
-\caption{Complete logical decision tree of \cref{thm:D0} across \cref{sec:d0} and \cref{app:matching}. Every one of the $35$ zero-set cells and all $17$ boundary tuples ($4+4+4+3+2=17$) is accounted for without circularity; the $C=1$ exclusions in \cref{app:d0-eleven}--\ref{app:d0-change} apply to any single full-support pair $(\xi,\lambda)$, forcing $C=2, \dim\mathcal{D}=5$ universally for \cref{sec:two-levels}.}
+\caption{Decision tree for \cref{thm:D0}. The five lower branches group the $17$ tuples by exclusion argument. For $d_0=3$ with a four-element zero set, the $C=1$ arguments and the ratio split apply to any one full-support pair. Only if all pairs have $C=2$ and $\dim\mathcal D=5$ do we use \cref{sec:two-levels}. The fourth supported relation is needed only on ten coordinates.}
 \label{fig:appB-tree}
 \end{figure}
 
@@ -6114,7 +6119,7 @@ For the boundary count take $|Z_y|=4$, hence $h=1$.
 Count each tuple $(d_0,h,g,C,m_1,m_2,k)$ once, independently of
 the size of $Z_x$. The $17$ candidates before imposing the
 contradictions, together with the exact section excluding each
-tuple (matching the $4+4+3+2+2+2=17$ breakdown in \cref{fig:d0-cells}(b), grouped as $4+4+4+3+2=17$ by active-coordinate count in \cref{fig:appB-tree}), are:
+tuple (matching the $4+4+3+2+2+2=17$ breakdown in \cref{fig:d0-cells}(b), grouped as $4+4+4+3+2=17$ by exclusion argument in \cref{fig:appB-tree}), are:
 \[
 \begin{array}{cccc|l}
 d_0 & g & C & (m_1,m_2,k)\ \text{types} & \text{Excluded in} \\ \hline
@@ -6381,7 +6386,7 @@ It follows that
 \]
 The set $D=\{x=\alpha\}$ is nonempty. Otherwise the two images
 of $b_i$ span $X_0$ and inverting $x-\alpha$ would put $1$ in
-their span. Subtract constants from $b_i$ to support them on $D$.
+their span. Write $(x-\alpha)b_i=A_i+B_i x$. Evaluation on $D$ gives $A_i=-\alpha B_i$, so $b_i-B_i$ is supported on $D$.
 The same five-product count gives $|D|\ge7$. If $y$ is constant
 there, the two differences on the complement contradict rank four
 as in type $003$. If $y$ varies there, the only elements of $V_0$
@@ -7016,7 +7021,7 @@ basis. This completes type $111$.
 \subsection{Varying the two denominators in the last pure case}
 \label{app:d0-change}
 
-Only types $210$ and $120$ survive on $10$ coordinates, and for a single fixed pair $(\xi,\lambda)$ they lack enough immediate relations to contradict directly. The trick is to \emph{perturb} the denominators $\xi' = \xi + r_0 X_1$, $\lambda' = \lambda + s_0 Y_1$ over the infinite field: generic survival of the dimension minors keeps every admissible pair in type $210$, yielding the rigid inclusion $(1+r_0 x)Y_0 \subseteq (1+s_0 y)V_0$, which immediately collapses $xy = \beta x$ and forces $xb, xn \in V_0$.
+In the ten-coordinate case with $C=1$ it remains to exclude $210$ and $120$. Starting from $210$, retain the finitely many nonvanishing conditions below. They define an open set containing the original pair. Only pairs in that set are needed for the perturbation argument.
 
 It remains in the ten-coordinate calculation to treat $210$ and
 its transpose $120$. Use the spaces of \cref{app:d0-ten}. In type
@@ -7325,7 +7330,7 @@ $r_1,r_2$ span $a^\perp$. Reciprocity gives
 Indeed pairing with $u^\top$ gives $sC_u e_j$ on the left.
 We have $d_{i_0}\ne0$ since the reading at $i_0$ on $y\sigma$
 is $(sy)\lambda\ne0$. Also $d_{i_2}\ne0$ since
-$r_1e_2^*+r_2e_1^*$ belongs to $\mathcal B$ and its reading at
+$r_1e_2^*+r_2e_1^*$ belongs to $\mathcal B$ (its product on the right by $J$ is $r_1r_2^\top+r_2r_1^\top$, which kills $a$) and its reading at
 $i_2$ is $sr_1\ne0$. Both labels are outside $I_W$.
 
 The equality $d_1=0$ yields $C_{s^\top}T=0$, hence $sC_uT=0$
@@ -7748,7 +7753,7 @@ and $\eta$ are independent over $F$. The four linear factors are
 pairwise nonassociate by comparison of their coefficients, also
 in characteristic two. In $K[q,l,N]$ the right side has reduced
 denominator of total degree two, whereas that on the left has
-total degree at most one. Unique factorization gives the desired
+total degree at most one: the divisibility proved above makes each $r_i$ a linear polynomial or zero, independently of its determinant expression. Unique factorization gives the desired
 contradiction.
 
 \subsection{When the constant row reads the seventh column}
@@ -7902,7 +7907,7 @@ Moreover $\mathcal E=\gamma^{-1}(MD)$ is defined over $K$.
   \node[card result, text width=4.3cm, minimum height=13mm] (d2) at (-4.8, -2.05) {
     \textbf{D.2: Two readings on other anchor}\\
     Slope equations~\eqref{eq:appD-c2}--\eqref{eq:appD-c8}\\
-    $\Rightarrow$ pole / sum contradiction $\bot$
+    Moving $[y]$ or $[\sigma]$ gives $\bot$
   };
   \node[card, text width=4.7cm, minimum height=13mm] (one) at (2.8, -2.05) {
     \textbf{One reading on other anchor}\\
@@ -7912,7 +7917,7 @@ Moreover $\mathcal E=\gamma^{-1}(MD)$ is defined over $K$.
   \node[card result, text width=3.55cm, minimum height=13mm] (d3) at (-1.75, -4.45) {
     \textbf{D.3: $s y \ne 0$}\\
     Cross-ratio rigidity from~\eqref{eq:appD-c1}\\
-    $\Rightarrow$ contradiction $\bot$
+    Moving $[y]$ or $[\sigma]$ gives $\bot$
   };
   \node[card result, text width=3.75cm, minimum height=13mm] (d4) at (2.80, -4.45) {
     \textbf{D.4: $s y = 0$, moving $[y]$}\\
@@ -7926,7 +7931,7 @@ Moreover $\mathcal E=\gamma^{-1}(MD)$ is defined over $K$.
   % Under D.5-D.6: D.7, D.8, D.9
   \node[card, text width=3.65cm, minimum height=12mm] (d7) at (2.25, -6.55) {
     \textbf{D.7: Constant block coeffs.}\\
-    Eliminates moving $[x],[a],[\sigma]$
+    Rules out moving $[\sigma]$
   };
   \node[card, text width=3.75cm, minimum height=12mm] (d8) at (6.55, -6.55) {
     \textbf{D.8: Moving coeff.}\\
@@ -7956,7 +7961,7 @@ Moreover $\mathcal E=\gamma^{-1}(MD)$ is defined over $K$.
   \draw[flow key] (d9.south) -- ++(0,-0.40) -| ([xshift=2.6cm]d10.north);
 \end{tikzpicture}%
 }
-\caption{Global decision tree of \cref{app:constancy} proving \cref{prop:local-descent}. Every red leaf ends in a contradiction; the green branch establishes constancy of the four projective directions $[x],[y],[a],[\sigma]$ and feeds into \cref{appD:block}, where the symmetric test block $\mathcal B$ and normalization matrix $J$ descend to the constant field $K$.}
+\caption{Proof of \cref{prop:local-descent}. In D.2 and D.3 the contradiction concerns a remaining nonconstant direction. In D.4 the direction $[y]$ is assumed to move. In D.5--D.9 it is constant, and one assumes that $[a]$ or $[\sigma]$ moves. Once all four directions are constant, \cref{appD:block} treats the remaining scale of the symmetric block.}
 \label{fig:appD-tree}
 \end{figure}
 
@@ -8104,7 +8109,7 @@ cross term. Subtracting a multiple of the pencil word $\zeta$ gives
 \]
 For $\xi\in\ker\tau$ independent of $y$, take two vectors annihilated
 by $\xi^\top$, one nonzero killing $y$ and one pairing to one with $y$.
-The support test gives $r_\xi=0$. Hence $v'$ is supported where
+For these vectors $u_0,u_1$ we have $m_{u_0}w'_\xi=0$ and $m_{u_1}w'_\xi=\beta(xr_\xi)$. Thus $m_{u_0}\beta(xr_\xi)=0$ and the support test gives $r_\xi=0$. Hence $v'$ is supported where
 $w_i\parallel\xi$. Two independent such $\xi$ give $v'=0$, as claimed.
 Consequently on any one observation line $w_i=\lambda_i w$ the $W_i$
 are independent. A relation with coefficients $c_i$ would put the
@@ -8210,6 +8215,7 @@ along $J^\top(z_j^*)^\top$ and independent. Since $C_s z_j$ is
 a nonzero multiple of the corresponding column by reciprocity,
 $C_s x\ne0$, $sy\ne0$, and $y$ lies in their span. Thus $\sigma T=0$.
 Use the constant data $v_0,n_6,x,a$ obtained above.
+In computations modulo a linear factor we first clear any pole and then work over the fraction field of the quotient by that factor. A column generic on a constant plane cannot be proportional to a nonzero constant column. Thus, if a constant column wedges to zero with the generic column on that plane, it vanishes. Throughout the argument a change of representative of a label is compensated in the other factors.
 
 Assume either $y$ or $\sigma$ moves. In the latter case every $j\in P_y$
 has $F_j\ne0$, or the plane argument gives a constant row along
@@ -8263,9 +8269,10 @@ exterior $M_i$, impossible by \eqref{eq:appD-c3} modulo $r$ or $p$, respectively
 The factor $T_0$ cancels on mixed directions $r+\tau p$, $\tau\ne0$,
 and cannot divide either polynomial by this argument. Thus
 $q=\deg Q\le2$ and $\deg P=q+1$.
+More explicitly, reduce the first sum modulo $r$. Since the $p$ group has $X_i=0$, the exterior labels (including the mixed ones) must supply $A E_0$ and $T_0 E_0$. Reduce the second sum modulo $p$. Since the $r$ group has $M_i=0$, those same exterior labels must supply $B$ and $T_0$ times $x(L_1 e_1^*-N_1s)$. In each case the entries have no common nonconstant divisor. On a mixed direction the factor $T_0$ cancels before using this argument. On an off-plane direction $Q$ divides $(A-a_iT_0)X_i$, which has degree two.
 
 For $c_i=1$ write $\lambda_i=X_i(p)$. The coefficient of $A^{2-q}$
-in $M_i$ is $\lambda_i P/(B-b_iT_0)$ with $Q$ monic. For $q=2$
+in $M_i$ is $\lambda_i P/(B-b_iT_0)$ with $Q$ monic in $A$. Since $P$ is independent of $A$ and $Q$ has $A$-degree $q$, the cleared equation gives $\deg_A M_i\le2-q$. Compare the coefficients of $A^2$. The fractions $1/(B-\beta T_0)$ for distinct $\beta$ are independent over $K$ by evaluating the cleared identity at $B=\beta T_0$. For $q=2$
 no mixed label is possible. Taking the $n$ component of \eqref{eq:appD-c3} and
 applying any functional killing matrices of image in $Kx$ shows
 $\sum_{b_i=\beta,c_i=1}\lambda_iW_i$ has image in $Kx$ for each
@@ -8296,6 +8303,7 @@ For distinct parameters $\epsilon B'\ne0$ and $\epsilon C'=0$.
 If $q=1$, wedging with $t$ modulo $Q$ gives $C'=0$, since a
 constant nonzero column cannot be parallel to a generic column
 on a plane. Then $SA'-N_1B'=0$ by its image dimension, impossible.
+Indeed $P$ is a unit at the generic point of $Q=0$. After $C'=0$, the map $t\mapsto SA'-N_1B'$ preserves the generic line but has rank at most two. It must be zero, contradicting independence of $S,N_1$ and $\epsilon B'\ne0$.
 There is thus a single parameter and only one label, since
 $(N_1+\tau P/Q)/S$ moves. Its $W_i$ is a nonzero multiple of
 $W_7$ plus $\beta xs$. Here $\gamma_7$ vanishes on $\mathcal E$
@@ -8335,6 +8343,7 @@ $h\parallel(H,Z,1)$, $u=t_1/t_0$, $v=t_2/t_0$, an irreducible
 relation $P(H,Z)=0$ gives $P(-uY-v,Y)$ irreducible over $K(u,v,t_0)$
 by invertible substitution and Gauss's lemma. Its degree is $\deg P$
 and it has the rational root $Z$, hence $\deg P=1$.
+For the irreducibility assertion, adjoin $u,t_0$ and use the polynomial change $(v,Y)\mapsto(-uY-v,Y)$ before passing to the fraction field. The leading coefficient is the highest homogeneous part of $P$ at $(-u,1)$, which is nonzero. No separability hypothesis is used.
 In the independent case, two identities $hA_j=\delta h v_j$ with
 constant columns and independent $v_1,v_2$ force $\delta$ constant
 by coprimality of the two linear forms in a general row.
@@ -8379,6 +8388,7 @@ $(A b'-B a')(\kappa b'-u c')=0$. Keep the exceptional direction
 $n$ where the first factor vanishes. Since $R,D$ are independent
 and selected directions span, $u\ne0$ and $n$ occurs. Choose $w$
 on the plane of the other directions, so $\kappa=0$ in the new basis.
+Indeed $u=0$ would imply either proportionality of $R,D$ or $b'=0$ on all selected directions. For $u\ne0$ the selected directions other than $n$ satisfy $c'=(\kappa/u)b'$. One has $b'\ne0$, so $\kappa/u$ is constant and replacing $w$ by $w+(\kappa/u)n$ is a constant change.
 The $n$ coordinate of \eqref{eq:appD-c5} needs an unselected direction
 $q=a'p+b'w+c'n$, $c'\ne0$, $gq=0$. We obtain
 \[
@@ -8454,7 +8464,7 @@ has slope
  k_i=\frac{(hV_iZ)(hr)-(hV_7Z)(hv_i)}{(hV_iT)(hr)}
 \end{equation}
 with a pole at $hr=0$ in projective row coordinates, by reduction
-of the numerator there. In the kernel case set $r=n$. Again \eqref{eq:appD-c4}
+of the numerator there. Indeed $V_7Z$ cannot be proportional to $r$, since $\delta$ moves. Nor can $v_i$ be proportional to $r$. Thus neither factor of $-(hV_7Z)(hv_i)$ vanishes identically on $hr=0$. This argument takes place in the function field of the projective row, where the two ratios are algebraically independent. In the kernel case set $r=n$. Again \eqref{eq:appD-c4}
 forces moving slopes off $p,r$, and $v_7$ and all zero readings
 with $v_i\ne0$ lie in $Kr$.
 
@@ -8501,6 +8511,7 @@ by \eqref{eq:appD-c8}. The relation $(A/B)hp+hw+(T_0/B)hr=0$ then gives $hw=0$
 there, impossible. Both ratios used here belong to $K([h])$ by the
 actual slopes. The $w$ component of \eqref{eq:appD-c5} would now have only
 $X_i\parallel A$ to give $BE_0$, also impossible.
+In this last pole comparison, write $s_*=T_0/B$. The slope for $\alpha=0$ is $s_*/(r_0(s_*-C))$. A pole of $s_*$ would make this quotient regular, so $s_*$ must be regular with residue $C$. Also $A/B$ has residue zero. Normalizing the row by $hp$ on this divisor then gives the contradiction $hw=0$ there, since $w,r$ are independent.
 
 \subsection{One reading and a nonzero pairing}
 
@@ -8650,7 +8661,7 @@ For effective $X_i\ne0$ we claim
 Indeed choose $M_0$ with $hM_0=0,fM_0=-R',M_0 r=V_k S$.
 The $h,f$ readings in~\eqref{eq:const-pair} show that
 $V_i Z-k_i(V_i S-M_0v_i)$ is linear in $v_i$ modulo $Ft$.
-The correction $qI+P_*\ell-M_0$ kills $t,r$ modulo $Ft$, so is
+Here $q$ is the coefficient of $x$ in $S$. We have $M_0t\in Ft$ because $R't=0$, and $M_0r=V_kS=P_*+qr$. Since $\ell(t)=0$ and $\ell(r)=1$, the correction $qI+P_*\ell-M_0$ kills $\ker R=\langle t,r\rangle$ modulo $Ft$, so is
 a column times $R$ there, and $k_i Rv_i=(D-\lambda R)v_i$.
 Use $5$ to set $Mp=0$.
 
@@ -8675,6 +8686,11 @@ $Y_i-\lambda X_i$ has degree $\deg Q$ off the plane and $1+\deg Q$
 on mixed labels. The $p$ coordinate of the subtracted sum has target
 $A(xe-\lambda xs)$. The individual upper bound and the degree of the
 target give $\deg Q=m$ with mixed labels and $m+1$ without them.
+Here multiplicities matter. Write $A_i^*=A-\alpha_iT_0$ and $B_i^*=B-\beta_iT_0$ off the plane. Then
+\[
+ Q A_i^*(HY_i-M_1 X_i)=P B_i^* X_i.
+\]
+For mixed directions the two starred factors are replaced by nonzero constants. A repeated factor of $P$ would therefore divide every exterior $HY_i-M_1X_i$, and similarly for $Q$ and $X_i$. At infinity we compare degrees over $K(B,T_0)$, subtracting denominator degrees. The largest individual degree must be at least $m+1$ to give the target, and none exceeds $m+1$.
 
 \paragraph{Mixed labels.}
 Comparing the leading coefficient in that $p$ coordinate gives
@@ -8700,7 +8716,7 @@ and differencing gives
 For $m=1$ reduce after wedging with $t$ at the linear pole $Q$,
 where $j,\lambda$ are regular since $X_4(p)X_5(p)\ne0$.
 Thus $\partial R_i=0$. For $m=0$, evaluate the wedge at $p$,
-where $j=\lambda=0$ and $\Delta$ is regular nonzero. Thus
+where $j=\lambda=0$ and $\Delta$ is regular nonzero: $Q$ is constant, every normalized factor of $P$ takes value one at $p$, and $H(p)\ne0$. Thus
 $R_i=R_0+c_i p$. If two $c_i$ differ the three constant columns
 of their difference equation are independent, since otherwise its
 left side vanishes identically, impossible at $p$. Hence
@@ -8711,12 +8727,13 @@ Thus $\partial(P_i/\tau)=(\partial c_i)w$ with $w$ independent of $p$.
 Expanding $P_i/\tau=P_*+R_0/\tau+(c_i/\tau)p$ shows $R_0,p$
 independent and both $1/\tau,c_i/\tau$ affine in $c_i$, the former
 with nonzero slope. A quadratic comparison leaves at most two values.
+Indeed, writing $1/\tau=a'+b'c_i$ and $c_i/\tau=d'+e'c_i$ gives $b'c_i^2+(a'-e')c_i-d'=0$ with $b'\ne0$, even in characteristic two.
 For equal $\tau,R_i$ the difference equation gives equal $T_i$, hence
 equal $V_i$, and~\eqref{eq:const-two} gives equal $u_i/X_i$ since
 $fv_i\ne0$. This proves affinity for up to two parameters. If all
 $R_i$ agree, $\zeta_i X_i=h(R_i+qp)$ is common since
-$h(P_*+qr)=0$. With two distinct parameters it cannot be zero,
-or $g$ kills two independent constant columns. Thus
+$h(P_*+qr)=0$. If only one parameter occurs, the equal-parameter argument already gives a common $u_i/X_i$, with no division by this value of $\zeta_i X_i$. For two or more distinct parameters it cannot be zero,
+or $g$ kills two independent constant columns. In that case
 $u_i/X_i=g(p+\tau r)/(\zeta_i X_i)$ is affine, as required.
 
 \paragraph{No mixed labels.}
@@ -8749,6 +8766,7 @@ lie on one constant line by \eqref{eq:appD-c10}. The $V_i$ thus lie on a constan
 affine line and are distinct, since equality fixes $\theta_i$ and
 makes $Q_i$ proportional. Hence $\epsilon V_i T$ vanishes on at
 most one, leaving at most one label outside $6,7$.
+The two rows on the right of~\eqref{eq:appD-c10}, written against $h,f$, have determinant $-1/\mathsf B_{22}$. This is nonzero in every characteristic. Thus every determinant comparison below uses an invertible change on the quotient by $Ft$.
 
 For $m=1$ we have $Q=(B-\beta_1T_0)(B-\beta_2T_0)$.
 Each off-plane $\beta$ is one of these and $X_i$ may be normalized
@@ -8776,6 +8794,7 @@ with two independent coefficient matrices. Each group needs at least
 three directions. With only two labels their $W_i$ would both have
 image $Kx$, so $C_s x=0$ gives $d_i X_i=0$. Then $C_a x\parallel y$
 forces both rows along $s$ since $y$ moves in $\ker s$, impossible.
+For clarity, the coefficient of $A$ gives $R_1+R_2=0$. Cancelling $T_0$ in the remaining equation gives $\kappa(\alpha_1-\alpha_2)R_1=x(e-\lambda s)$, with $\alpha_1-\alpha_2\ne0$.
 
 Each group together with $r$ now gives four distinct directions on
 one plane. By \eqref{eq:appD-c10} the corresponding $V_i Z_*$ are distinct
@@ -8919,7 +8938,7 @@ containing $A$, so $\Delta$ has degree two in $A$ at infinity.
 For its leading coefficient $\eta$, all off-plane labels have
 $Y_i(p)=\eta X_i(B-\beta_iT_0)\ne0$. This allows at most two
 $\beta$ values and the $r,n$ components of the first sum require
-both. Evaluating $L\Delta$ at $L=0$ shows
+both. From $(A-\alpha_iT_0)(L Y_i/X_i-N)=(L\Delta)(B-\beta_iT_0)$ we see that $L\Delta$ is regular at $L=0$, since $X_i$ and $B-\beta_iT_0$ are nonzero and independent of $A$. This also covers $A_0=\alpha_iT_0$. Reduction at $L=0$ shows
 $(A_0-\alpha_iT_0)/(B-\beta_iT_0)$ is common, so each $\beta$
 has a unique direction. Applying a functional killing $xs$ and
 taking $xe$ to one in the first sum gives zero in each of the
@@ -8950,6 +8969,7 @@ scale in each pair, are
  r&0&Y'
  \end{array}
 \]
+Indeed $A-\alpha_iT_0=L+C B_i$ in the old coordinates. The common mixed slope becomes $-N(L+C B_1+C B_2)/(C^2 B_1B_2)$. The factor involving $L$ has nonzero $A$ coefficient, so cancellation requires $N$ proportional to one of the two $B_i$. This checks the change of variables without assuming that a sum of two equal entries is nonzero.
 Write $E_0=xs,E_1=xe'$. Absorb scales in $W_i$ in the sums.
 The two $n$ components and then the two $r$ components give
 \begin{align*}
@@ -9018,6 +9038,7 @@ Comparing the three coordinates in~\eqref{eq:const-sums} gives
  \label{eq:const-rsum}
 \end{align}
 In particular $r$ actually occurs in both constant-slope tables.
+In particular $2E_1-E_0$ has nonzero $E_0$ coefficient even in characteristic two. Whenever there is one nonzero $\delta$ in the second family, the coefficient rows $2e'-s,\delta(s-e')$ in the basis $s,e'$ have determinant $-\delta$.
 
 \paragraph{Obtaining $r$ when $\lambda$ is constant.}
 If there is no effective $X_i=0$, subtract $\lambda s$ from $e$
@@ -9040,6 +9061,7 @@ plane makes the two sums proportional. Thus the residue row also
 has a constant kernel plane. Their intersection supplies $r$,
 independent of $p$ since $Rp\ne0$. The tables now force an effective
 $r$ label after all.
+Here the coefficient rows of the partial fractions lie over $K(w)$. Within a finite-pole group, $Y_i=Y_i(p)(A-\alpha)$ with $Y_i(p)\in K^\times$, so the forms in that group span just one dimension over $K$. A nonzero coefficient row killing two independent constant directions has kernel equal to the extension of their constant plane.
 
 \subsection{When both block coefficients are constant}
 
@@ -9061,6 +9083,7 @@ directions have $Gv_i\ne0$. Their slopes lie in this same field and
 are algebraically independent, since the two distinct fractions
 $(A/T_0-\alpha')/(B/T_0-\beta')$ recover both variables by subtraction.
 The annihilating-row fact then makes $\omega$ constant.
+To recover the two variables, divide out the common nonzero slope scale. For two different cells the linear equations in $A/T_0,B/T_0$ have determinant equal up to sign to the difference of the slopes. This is nonzero by the projective correspondence.
 
 In the mixed table $r,n$ occur, giving
 $hV_r Z=\omega hr$, $hV_n(Z-T')=\omega hn$ for representative
@@ -9088,6 +9111,7 @@ For every $T_i\ne0$ the parenthesis on the left is divisible by $B$.
 If $T_i\parallel B$, cancel $B$ first. For $\alpha\ne0$ the factor
 containing $T_0$ forces the left parenthesis to vanish. For $\alpha=0$
 either $v_i=0$ or $X_i(p)=0$, and evaluation at $B=T_0=0$ suffices.
+Indeed the parenthesis on the left is in $K[A,B]$. After cancellation, if $\alpha\ne0$, the bracket on the right has degree one in $T_0$ since $\delta\ne0$. A nonzero $X_i$ would force positive $T_0$ degree. For $\alpha=0$ the specialization is made only in the cleared polynomial equality.
 With $\pi$ dual to $r$ this gives $T_i\pi V_i(Z-A_0x)=0$ throughout,
 contradicting~\eqref{eq:const-trace} at $t e_*,(Z-A_0x)\pi$.
 
@@ -9127,14 +9151,16 @@ over $H$ must therefore be $\alpha p+\beta w$ and is zero by
 $\mathcal W(p+qw)=0$, $\mathcal W p\ne0$. Thus the reciprocal
 quadratics have rank three with the same dependence pattern as the
 directions, also after passage to a splitting field of the coefficients.
+Here $q$ stays transcendental over the splitting field. Clearing a common denominator turns the dependence test into a coefficient matrix over $H$ whose rank is unchanged by scalar extension.
 
 No quadratic has a repeated root, since that double pole would be
-unique. Make the distinct roots vertices and each distinct quadratic
+unique. Indeed another monic quadratic could share that double pole only by being identical. Its principal part of order two could not cancel in any dependence, contrary to the dependence of every direction on the others. This also excludes inseparable quadratics in characteristic two. Make the distinct roots vertices and each distinct quadratic
 an edge. Partial fractions identify its reciprocal with a nonzero
 multiple of the difference of endpoint vectors. Each connected
 component has rank its vertex count minus one by summing along paths,
 and no bridge is possible. A simple graph without isolated vertices
 or bridges of rank three is therefore connected on four vertices.
+Each component has at least three vertices and contributes at least two to the rank, so there can only be one. Deleting any vertex leaves at least two edges on the other three vertices: otherwise one of those vertices would have degree at most one.
 Writing $P_{\mathrm{all}}$ for the product of the four distinct linear
 factors, $P_{\mathrm{all}}\mathcal W$ has degree at most two with three
 independent coefficient rows. Its values at any three roots are
@@ -9152,7 +9178,7 @@ $Y_i(p)=-Nq_jq_k X_i(w)\in K^\times$ forces $\ell_k w\parallel N$.
 Thus $Nq_k=c_0\in K^\times$ and $z_i=c_0+Nq_j(1-c_0/\lambda)$,
 again independent of $\lambda$.
 
-Apply $\ell_j$ to the exterior sums and pair with $C_s,C_e$.
+Return now to an arbitrary vertex $j$, including a possible zero root. Its row $\ell_j$ kills exactly the nonincident directions, since $P_{\mathrm{all}}/P_i$ is nonzero at $q_j$ precisely for an incident edge. Apply $\ell_j$ to the exterior sums and pair with $C_s,C_e$. Repeat at every vertex.
 This gives the moments $\sum(\ell_j v_i)d_iX_i^2 z_i^k=0$
 for $k=0,1,2$ on incident edges. At most three distinct slopes
 occur and the incident weights $\ell_j v_i$ are nonzero, so
@@ -9180,6 +9206,7 @@ at most two labels. Otherwise normalize the three $l_i$ to one
 common form. The affine line gives a constant relation among the
 three $\theta_i$ with all coefficients nonzero, hence among the
 $1/T_i$. Clearing distinct linear factors forces the $T_i$ proportional.
+If exactly two denominators are proportional, reduction at the remaining denominator already gives a contradiction. If all three are different, reduce at any one of them. These reductions use the nonzero coefficients in the affine relation.
 Thus ratios of $\theta_i$ are constant and a constant affine combination
 of two $V_i$ with combined parameter zero proves admissibility by
 their $H_i$ readings. Only one additional direction can have
@@ -9213,6 +9240,7 @@ $e_{\mathrm{alt}}\in\operatorname{im}\mathsf B$ in
 \eqref{eq:const-alt}. Thus if $j$ moves, $L_0\mid X_i$.
 If $j$ is constant and $u_i=0$, $T_i=\psi Y_i$ gives $L_1\mid Y_i$
 and hence $L_1\mid X_i$ under the conditions of \eqref{eq:appD-c13}.
+In the $hv=0$ calculation the product $u_iF_i e_{\mathrm{alt}}$ vanishes directly, including when $u_i=0$. The remaining alternating equation is $(fv)(j(lz)X_i-(lT+c\,lz)Y_i)=0$, so no cancellation of $u_i$ is needed.
 
 \paragraph{Moving slope or unmixed grid.}
 In the moving table the $p,n,p+r$ singleton groups kill $\mathcal E$
@@ -9252,7 +9280,7 @@ of $t=A p+B r+T_0 n$. In the test $u s,z\phi,C_s$ with $\phi u=1$
 the parameterized groups vanish since $X_i=B$, and the zero images
 by \eqref{eq:appD-c13}. The $n$ group vanishes as a whole by
 $\sum_n X_i(u)W_i=T_0(u)xs$ in~\eqref{eq:const-mixed}, since
-$sC_s x=0$. This contradicts $s C_s z\ne0$.
+$sC_s x=0$. Here we have substituted $u$ only into the linear weights $X_i$ in a polynomial identity. No rational pencil entry is evaluated at $B(u)=0$. This contradicts $s C_s z\ne0$.
 
 \subsection{The mixed table with moving kernel direction}\label{appD:mixed}
 
@@ -9337,6 +9365,7 @@ determinant. Hence $R_*\in K(\psi)$. At $L_1=0$, all three
 $T_i/X_i-\psi\xi_n$ have the same genuine simple principal part,
 since $X_i(p)=0$ and $L_1(p)\ne0$. Thus constant ratios of $\theta_i$
 would equal one, impossible, so $R_*$ moves.
+In fact, $X_i$ cannot be proportional to $L_1$ for any of these labels. Since $L_1,L_2$ are independent and $\xi_n\ne0$, multiplying each parenthesis by $L_1$ and reducing gives the same nonzero element $-\xi_n L_2$ modulo $L_1$. The common factor $\rho$ cancels in ratios before this reduction.
 Moreover $L_2(u)\ne0$. If it vanished, complete $L_1,L_2$ by
 a coordinate $Z$ nonzero on $u$. All $X_i$ have nonzero $Z$
 coefficient. The ratios of the three expressions in parentheses
@@ -9381,7 +9410,11 @@ The affine relation for $\theta_i=Y_i/u_i$ yields
 \]
 Solving gives a genuine denominator
 $(\alpha q_7+(1-\alpha)q_6)L_1-L_2$ of $q_8$, which must divide
-$Y_8$ but is nonzero at $u$. This proves the asserted equality.
+$Y_8$ but is nonzero at $u$. Indeed put $b_*=\alpha q_7+(1-\alpha)q_6$. Then
+\[
+ q_8=\psi+\frac{(q_6-\psi)(q_7-\psi)}{b_*-\psi}.
+\]
+At $\psi=b_*$ the product in the numerator is $-\alpha(1-\alpha)(q_6-q_7)^2\ne0$ in every characteristic. Thus the indicated linear factor cannot cancel. It cannot divide the nonzero linear form $Y_8$ vanishing at $u$, since its value there is $-L_2(u)\ne0$. This proves the asserted equality.
 
 \paragraph{The image plane and the other cyclic pencil.}
 Now $D_p=0$, $D_n=c\gamma_0 u$. We give an implication to use twice.
@@ -9442,7 +9475,11 @@ $q_6,q_7$ and moving $\psi$.
 Thus $(1,\xi_n)\mathsf B\ne0$ in both cases. We have the three
 $n$ labels and $L_1,L_2,B$ independent. Their differences kill
 $T,x$, and $D_n\ne0$ with \eqref{eq:appD-c14} makes their common image line
-$Ku$. Write $V_i=V_*+q_i u z_1^*$. Since $hu\ne0$, we have
+$Ku$. Indeed $\sum_n X_i(u)\gamma_i(C_s)=0$ by~\eqref{eq:appD-c14}. Fix a member $V_*$ of this group. Subtracting it gives
+\[
+ c\gamma_0u=D_n=\sum_n X_i(u)\gamma_i(C_s)(V_i-V_*)z .
+\]
+Thus the nonzero differences have image line $Ku$ without any assumption about the individual $p$ terms. Write $V_i=V_*+q_i u z_1^*$. Since $hu\ne0$, we have
 $g(n)\ne0$ by the differing $hV_i S$. The parameters above may
 be taken as
 \[
@@ -9480,6 +9517,7 @@ a constant kernel vector. Both parameterized groups have slopes with
 a genuine simple pole at $B=0$. From
 $hV_iT_c=(Y_i/X_i)hV_iS$ it follows that $V_i S\in\Pi$ on both,
 or the right side after division by $hn$ has a double pole.
+In $K(L_1,L_2)[B]$ the constant term in $B$ of each of $A,T_0$ is nonzero, since neither coordinate is a multiple of $B$. Hence the residues of the two slope families are nonzero multiples of these constant terms. A nonzero $r$ component of the constant column $V_i S$ would make the product have order $-2$, while the left side has order at least $-1$.
 Take $u'\in\ker L_1$ with $B(u')=1$ and use inputs $u'e,S B$,
 where $B$ denotes the coordinate row. Labels with $Y_i=0$ vanish.
 Those with $X_i=0$ have $V_i S=0$ since $S$ is constant and
@@ -9488,6 +9526,7 @@ $u_i=0$, hence $L_1\mid Y_i$. The $p$ group has image in $Kp$,
 and the $n$ and parameterized groups have $V_i S\in\Pi$.
 Every term vanishes, whereas the product is $S e\ne0$.
 This finishes the proof of constancy of the four directions.
+This last test uses constant inputs in the original trace identity. In particular $L_1(u')=0$ never requires evaluating the rational function $\psi$ at $u'$.
 
 \subsection{Descent of the symmetric block}\label{appD:block}
 
@@ -9736,7 +9775,7 @@ The three diagonal units force $R$ diagonal and the symmetric
 off-diagonal unit of the last block forces its last two diagonal
 entries equal. The conditions $Ra=0$ and $p_W^\top R=0$ kill the
 two scalars, since $p_W^\top a=0$ and $p_W\ne0$. Uniqueness and
-elimination over $K$ now give the claim.
+elimination over $K$ now give the claim: a nonsingular nine-row subsystem already determines all nine entries over $K$.
 
 Choose $p_W^\top b_j=\delta_{1j}$ and put $G=[a\ b_1\ b_2]$.
 The changes on the three factors are $G^\top U_i$, $V_iJG$,
@@ -9952,7 +9991,7 @@ For the rest of this subsection assume
  \ker_K h=0\qquad\text{or}\qquad \rho=4 .
 \end{equation}
 On $\mathcal P$ we have $M_i=0$, by $hM_i=0$ in the first case and
-by $Y_i=0\Rightarrow X_i=0$ in the second, since $r_i\ne0$ there.
+by $Y_i=0\Rightarrow X_i=0$ in the second, since $r_i\ne0$ there. In the latter case $\pi M_i=0$ forces $M_i=0$ column by column, since $Ft$ contains no nonzero constant vector.
 Conversely $M_i=0$ implies $X_i=Y_i=0$ and $v_i\ne0$, so $L_i=0$.
 We also have $r_i=0\Leftrightarrow v_i=0$. In the forward direction
 $L_i\ne0$ and $Y_i=0$. In the reverse direction, if $v_i=0$ and
@@ -10700,7 +10739,7 @@ $Rw\ne0$ in the first line of~\eqref{term:pairs}, we need two
 independent outputs. The group $w$ is fixed, and a varying group
 at $e$ would have $L_iw=0$ throughout. Thus $e$ must occur as
 a fixed group, and each of $w,e$ must contain a label $j$ with
-$L_jw\ne0$.
+$L_jw\ne0$. For fixed groups $\zeta_j\ne0$ means nonzero in $F$, which does not imply a nonzero value at $t=w$. In contrast, evaluation is justified for the nonzero constant multipliers of ordinary varying groups.
 
 \subsubsection*{Coordinates of the remaining groups}
 
